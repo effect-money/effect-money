@@ -1,0 +1,8 @@
+export const RationalTypeId = Symbol.for("effect-money/Rational")
+export const CurrencyTypeId = Symbol.for("effect-money/Currency")
+export const RegistryTypeId = Symbol.for("effect-money/CurrencyRegistry")
+export const MoneyTypeId = Symbol.for("effect-money/Money")
+export const MoneyFractionTypeId = Symbol.for("effect-money/MoneyFraction")
+export const RoundingPolicyTypeId = Symbol.for("effect-money/RoundingPolicy")
+export const ExchangeRateTypeId = Symbol.for("effect-money/ExchangeRate")
+export const ExchangeRateQuoteTypeId = Symbol.for("effect-money/ExchangeRateQuote")

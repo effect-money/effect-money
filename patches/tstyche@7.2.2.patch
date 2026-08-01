@@ -1,0 +1,33 @@
+diff --git a/dist/api.js b/dist/api.js
+index c9dc30b3cd959b4322bb49507d1bf99158fac3b3..fcc99436375116ee25dfb8f0b8d68d4a89f755c8 100644
+--- a/dist/api.js
++++ b/dist/api.js
+@@ -524,13 +524,22 @@ class Environment {
+             }
+             return;
+         }
+-        let resolvedModule;
+-        try {
+-            resolvedModule = import.meta.resolve("typescript");
+-        }
+-        catch {
++        // TypeScript 7 is a native compiler and no longer exposes the classic
++        // JavaScript compiler module TSTyche consumes. Keep the application on
++        // TypeScript 7, but fall back to an explicit classic compiler alias for
++        // matcher evaluation. A separate native `tsc` gate still runs every
++        // negative type test on TypeScript 7.
++        for (const specifier of ["typescript", "typescript-classic"]) {
++            try {
++                const resolvedModule = import.meta.resolve(specifier);
++                if (resolvedModule.endsWith("lib/typescript.js")) {
++                    return resolvedModule;
++                }
++            }
++            catch {
++            }
+         }
+-        return resolvedModule?.endsWith("lib/typescript.js") ? resolvedModule : undefined;
++        return undefined;
+     }
+ }
+ 

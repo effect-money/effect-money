@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "emitDeclarationOnly": true,
+    "stripInternal": true,
+    "types": []
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["test", "typetest", "bench", "examples", "references"]
+}

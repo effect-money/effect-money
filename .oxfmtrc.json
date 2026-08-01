@@ -1,0 +1,15 @@
+{
+  "printWidth": 100,
+  "semi": false,
+  "singleQuote": false,
+  "trailingComma": "all",
+  "ignorePatterns": [
+    "dist",
+    "node_modules",
+    "references",
+    "coverage",
+    "docs/out",
+    "docs/pages/reference",
+    "docs/public/effect-money-api.json"
+  ]
+}

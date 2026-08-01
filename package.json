@@ -1,0 +1,148 @@
+{
+  "name": "effect-money",
+  "version": "0.1.0",
+  "description": "Exact, Effect-native monetary values, rounding, allocation, and exchange rates",
+  "keywords": [
+    "allocation",
+    "bigint",
+    "currency",
+    "effect",
+    "foreign-exchange",
+    "money",
+    "rational",
+    "rounding"
+  ],
+  "license": "MIT",
+  "workspaces": [
+    "docs",
+    "tools/effect-docs"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "DESIGN.md",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./testing": {
+      "types": "./dist/testing/index.d.ts",
+      "import": "./dist/testing/index.js"
+    },
+    "./Currency": {
+      "types": "./dist/Currency.d.ts",
+      "import": "./dist/Currency.js"
+    },
+    "./CurrencyRegistry": {
+      "types": "./dist/CurrencyRegistry.d.ts",
+      "import": "./dist/CurrencyRegistry.js"
+    },
+    "./Rational": {
+      "types": "./dist/Rational.d.ts",
+      "import": "./dist/Rational.js"
+    },
+    "./Money": {
+      "types": "./dist/Money.d.ts",
+      "import": "./dist/Money.js"
+    },
+    "./MoneyFraction": {
+      "types": "./dist/MoneyFraction.d.ts",
+      "import": "./dist/MoneyFraction.js"
+    },
+    "./Rounding": {
+      "types": "./dist/Rounding.d.ts",
+      "import": "./dist/Rounding.js"
+    },
+    "./Allocation": {
+      "types": "./dist/Allocation.d.ts",
+      "import": "./dist/Allocation.js"
+    },
+    "./ExchangeRate": {
+      "types": "./dist/ExchangeRate.d.ts",
+      "import": "./dist/ExchangeRate.js"
+    },
+    "./FxRates": {
+      "types": "./dist/FxRates.d.ts",
+      "import": "./dist/FxRates.js"
+    },
+    "./Format": {
+      "types": "./dist/Format.d.ts",
+      "import": "./dist/Format.js"
+    },
+    "./Errors": {
+      "types": "./dist/Errors.d.ts",
+      "import": "./dist/Errors.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "prepare": "effect-tsgo patch",
+    "build": "tsdown && tsc -p tsconfig.build.json --emitDeclarationOnly",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run test/unit test/schema test/service test/format",
+    "test:property": "vitest run test/property",
+    "test:types": "tstyche --root typetest --tsconfig typetest/tsconfig.tstyche.json && tsc -p typetest/tsconfig.json --noEmit",
+    "test:consumer": "bun run build && node scripts/consumer-test.mjs",
+    "test:browser": "node scripts/browser-check.mjs",
+    "test:runtimes": "bun run build && node examples/runtime-smoke.mjs && bun examples/runtime-smoke.mjs",
+    "lint": "oxlint src test typetest examples bench scripts tools docs/tome.config.js alchemy.run.ts",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "bench": "bun bench/index.ts",
+    "docs": "bun run docs:check",
+    "docs:generate": "bun run build && bun tools/effect-docs/src/cli.ts generate effect-docs.config.mjs",
+    "docs:check": "bun run build && tsc -p examples/tsconfig.json --noEmit && bun tools/effect-docs/src/cli.ts check effect-docs.config.mjs && bun run --cwd docs lint && bun run --cwd docs build && node scripts/docs-output-check.mjs",
+    "docs:dev": "bun run docs:generate && bun run --cwd docs dev",
+    "docs:deploy": "bun alchemy deploy --stage prod",
+    "docs:deploy:temporary": "bun run docs:check && bun wrangler deploy --temporary",
+    "infra:typecheck": "tsc -p tsconfig.infra.json --noEmit",
+    "pack:check": "bun run build && node scripts/pack-check.mjs",
+    "check": "bun run format:check && bun run lint && bun run typecheck && bun run infra:typecheck && bun run test && bun run test:types && bun run docs && bun run test:browser && bun run test:runtimes && bun run test:consumer && bun run pack:check",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "bun run check && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "2.31.1",
+    "@effect/platform-bun": "4.0.0-beta.102",
+    "@effect/platform-node": "4.0.0-beta.102",
+    "@effect/tsgo": "0.21.0",
+    "@effect/vitest": "4.0.0-beta.102",
+    "@types/node": "26.1.2",
+    "@vitest/coverage-v8": "4.1.10",
+    "alchemy": "2.0.0-beta.67",
+    "effect": "4.0.0-beta.102",
+    "oxfmt": "0.58.0",
+    "oxlint": "1.76.0",
+    "tinybench": "6.0.2",
+    "tsdown": "0.22.7",
+    "tstyche": "7.2.2",
+    "typescript": "7.0.2",
+    "typescript-classic": "npm:typescript@6.0.3",
+    "vitest": "4.1.10",
+    "wrangler": "4.118.0"
+  },
+  "peerDependencies": {
+    "effect": "4.0.0-beta.102"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "bun@1.3.14",
+  "patchedDependencies": {
+    "tstyche@7.2.2": "patches/tstyche@7.2.2.patch",
+    "@tomehq/theme@0.8.1": "patches/@tomehq%2Ftheme@0.8.1.patch"
+  }
+}

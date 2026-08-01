@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "effect-money-docs",
+  "compatibility_date": "2026-08-01",
+  "assets": {
+    "directory": "./docs/out",
+    "html_handling": "auto-trailing-slash",
+  },
+}

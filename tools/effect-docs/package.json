@@ -1,0 +1,15 @@
+{
+  "name": "@effect-money/effect-docs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Effect-aware TypeScript API documentation generator for Tome",
+  "license": "MIT",
+  "bin": {
+    "effect-docs": "./src/cli.ts"
+  },
+  "type": "module",
+  "dependencies": {
+    "effect": "4.0.0-beta.102",
+    "typescript-classic": "npm:typescript@6.0.3"
+  }
+}

@@ -1,0 +1,21 @@
+import { expect, it } from "@effect/vitest"
+import * as Result from "effect/Result"
+
+import { parseEcbObservation } from "../../examples/ecb-provider.ts"
+
+const officialFixture = `KEY,FREQ,CURRENCY,CURRENCY_DENOM,EXR_TYPE,EXR_SUFFIX,TIME_PERIOD,OBS_VALUE,OBS_STATUS,OBS_CONF,OBS_PRE_BREAK,OBS_COM,TIME_FORMAT,BREAKS,COLLECTION,COMPILING_ORG,DISS_ORG,DOM_SER_IDS,PUBL_ECB,PUBL_MU,PUBL_PUBLIC,UNIT_INDEX_BASE,COMPILATION,COVERAGE,DECIMALS,NAT_TITLE,SOURCE_AGENCY,SOURCE_PUB,TITLE,TITLE_COMPL,UNIT,UNIT_MULT
+EXR.D.USD.EUR.SP00.A,D,USD,EUR,SP00,A,2026-07-31,1.1485,A,F,,,P1D,,A,,,,,,,99Q1=100,,,4,,4F0,,US dollar/Euro ECB reference exchange rate,"ECB reference exchange rate, US dollar/Euro, 2.15 pm (C.E.T.)",USD,0`
+
+it("parses the official ECB csvdata shape without floating point", () => {
+  expect(Result.getOrThrow(parseEcbObservation(officialFixture))).toEqual({
+    currency: "USD",
+    currencyDenominator: "EUR",
+    date: "2026-07-31",
+    value: "1.1485",
+  })
+})
+
+it("rejects malformed and oversized ECB responses", () => {
+  expect(Result.isFailure(parseEcbObservation("not,csv"))).toBe(true)
+  expect(Result.isFailure(parseEcbObservation("x".repeat(65_537)))).toBe(true)
+})

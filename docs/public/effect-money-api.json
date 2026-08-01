@@ -1,0 +1,2487 @@
+{
+  "generator": "@effect-money/effect-docs",
+  "name": "effect-money",
+  "modules": [
+    {
+      "id": "EffectMoney",
+      "importPath": "effect-money",
+      "description": "Convenient namespace exports and short type aliases for the complete library.",
+      "symbols": [
+        {
+          "name": "Allocation",
+          "category": "Models and types",
+          "description": "Namespace containing conservation-preserving allocation operations.",
+          "signature": "export declare const Allocation: typeof import(\"./Allocation.ts\")",
+          "effectShapes": []
+        },
+        {
+          "name": "AnyCurrency",
+          "category": "Models and types",
+          "description": "Constraint type accepted by APIs that can work with any validated currency definition.",
+          "signature": "export declare const AnyCurrency: any",
+          "effectShapes": []
+        },
+        {
+          "name": "Currency",
+          "category": "Models and types",
+          "description": "Namespace containing currency constructors, accessors, equality, and schemas.",
+          "signature": "export declare const Currency: typeof import(\"./Currency.ts\")",
+          "effectShapes": []
+        },
+        {
+          "name": "CurrencyRegistry",
+          "category": "Models and types",
+          "description": "Namespace containing the immutable currency registry.",
+          "signature": "export declare const CurrencyRegistry: typeof import(\"./CurrencyRegistry.ts\")",
+          "effectShapes": []
+        },
+        {
+          "name": "CurrencyValue",
+          "category": "Models and types",
+          "description": "Short root-level alias for the generic Currency value type.",
+          "signature": "export declare const CurrencyValue: declare<AnyCurrency, AnyCurrency>",
+          "effectShapes": []
+        },
+        {
+          "name": "Errors",
+          "category": "Models and types",
+          "description": "Namespace containing every public schema-backed tagged error.",
+          "signature": "export declare const Errors: typeof import(\"./Errors.ts\")",
+          "effectShapes": []
+        },
+        {
+          "name": "ExchangeRate",
+          "category": "Models and types",
+          "description": "Namespace containing directed exchange rates, quotes, conversion, and schemas.",
+          "signature": "export declare const ExchangeRate: typeof import(\"./ExchangeRate.ts\")",
+          "effectShapes": []
+        },
+        {
+          "name": "ExchangeRateQuote",
+          "category": "Models and types",
+          "description": "Root-level type for a directed rate together with observation time, source, and kind.",
+          "signature": "export declare const ExchangeRateQuote: <From extends AnyCurrency, To extends AnyCurrency>(from: From, to: To) => decodeTo<declare<ExchangeRateQuote<From, To>, ExchangeRateQuote<From, To>>, Struct<{ readonly rate: decodeTo<declare<ExchangeRate<From, To>, ExchangeRate<From, To>>, Struct<{ readonly from: Literal<string>; readonly to: Literal<string>; readonly numerator: String; readonly denominator: String; }>, never, never>; readonly observedAt: DateTimeUtcFromString; readonly source: String; readonly kind: Literals<readonly [\"mid\", \"bid\", \"ask\", \"settlement\"]>; }>, never, never>",
+          "effectShapes": []
+        },
+        {
+          "name": "ExchangeRateValue",
+          "category": "Models and types",
+          "description": "Short root-level alias for the generic ExchangeRate value type.",
+          "signature": "export declare const ExchangeRateValue: <From extends AnyCurrency, To extends AnyCurrency>(from: From, to: To) => declare<ExchangeRate<From, To>, ExchangeRate<From, To>>",
+          "effectShapes": []
+        },
+        {
+          "name": "Format",
+          "category": "Models and types",
+          "description": "Namespace containing exact canonical and locale-aware output.",
+          "signature": "export declare const Format: typeof import(\"./Format.ts\")",
+          "effectShapes": []
+        },
+        {
+          "name": "FxRates",
+          "category": "Models and types",
+          "description": "Namespace containing the Effect FX quote service and deterministic test layers.",
+          "signature": "export declare const FxRates: typeof import(\"./FxRates.ts\")",
+          "effectShapes": []
+        },
+        {
+          "name": "Money",
+          "category": "Models and types",
+          "description": "Namespace containing settleable integer-minor-unit money operations and schemas.",
+          "signature": "export declare const Money: typeof import(\"./Money.ts\")",
+          "effectShapes": []
+        },
+        {
+          "name": "MoneyFraction",
+          "category": "Models and types",
+          "description": "Namespace containing exact rational monetary intermediates and settlement operations.",
+          "signature": "export declare const MoneyFraction: typeof import(\"./MoneyFraction.ts\")",
+          "effectShapes": []
+        },
+        {
+          "name": "MoneyFractionValue",
+          "category": "Models and types",
+          "description": "Short root-level alias for the generic MoneyFraction value type.",
+          "signature": "export declare const MoneyFractionValue: <C extends AnyCurrency>(definition: C) => declare<MoneyFraction<C>, MoneyFraction<C>>",
+          "effectShapes": []
+        },
+        {
+          "name": "MoneyValue",
+          "category": "Models and types",
+          "description": "Short root-level alias for the generic Money value type.",
+          "signature": "export declare const MoneyValue: <C extends AnyCurrency>(definition: C) => declare<Money<C>, Money<C>>",
+          "effectShapes": []
+        },
+        {
+          "name": "Rational",
+          "category": "Models and types",
+          "description": "Namespace containing the exact arbitrary-precision rational kernel.",
+          "signature": "export declare const Rational: typeof import(\"./Rational.ts\")",
+          "effectShapes": []
+        },
+        {
+          "name": "RationalValue",
+          "category": "Models and types",
+          "description": "Short root-level alias for the Rational value type.",
+          "signature": "export declare const RationalValue: declare<Rational, Rational>",
+          "effectShapes": []
+        },
+        {
+          "name": "Rounding",
+          "category": "Models and types",
+          "description": "Namespace containing explicit rounding modes and validated quantization policies.",
+          "signature": "export declare const Rounding: typeof import(\"./Rounding.ts\")",
+          "effectShapes": []
+        }
+      ]
+    },
+    {
+      "id": "Currency",
+      "importPath": "effect-money/Currency",
+      "description": "Validated immutable definitions of a monetary unit and its smallest settleable quantum.",
+      "symbols": [
+        {
+          "name": "AnyCurrency",
+          "category": "Models and types",
+          "description": "Constraint type for APIs that accept any Currency while preserving each value's literal definition.",
+          "signature": "export type AnyCurrency = Currency<any, any, any, any>;",
+          "effectShapes": []
+        },
+        {
+          "name": "cashIncrement",
+          "category": "Accessors and encoding",
+          "description": "Returns the optional cash-settlement increment in minor units.",
+          "signature": "export declare const cashIncrement: <C extends AnyCurrency>(currency: C) => C[\"cashIncrement\"]",
+          "effectShapes": []
+        },
+        {
+          "name": "code",
+          "category": "Accessors and encoding",
+          "description": "Returns the literal currency code.",
+          "signature": "export declare const code: <C extends AnyCurrency>(currency: C) => C[\"code\"]",
+          "effectShapes": []
+        },
+        {
+          "name": "Currency",
+          "category": "Models and types",
+          "description": "Immutable currency value. Its code, subdivision, display precision, and cash increment remain part of its type.",
+          "signature": "export interface Currency<Code extends string = string, MinorPerMajor extends bigint = bigint, DisplayDigits extends number = number, CashIncrement extends bigint | undefined = bigint | undefined> extends Equal.Equal, Inspectable.Inspectable, Pipeable.Pipeable {\n    readonly [CurrencyTypeId]: TypeId;\n    readonly code: Code;\n    readonly minorPerMajor: MinorPerMajor;\n    readonly displayDigits: DisplayDigits;\n    readonly cashIncrement: CashIncrement;\n    readonly numericCode: string | undefined;\n    readonly name: string | undefined;\n    readonly _invariant: (value: readonly [Code, MinorPerMajor, DisplayDigits, CashIncrement]) => readonly [Code, MinorPerMajor, DisplayDigits, CashIncrement];\n}\nexport declare const Currency: Schema.declare<AnyCurrency, AnyCurrency>",
+          "effectShapes": [
+            {
+              "label": "Schema",
+              "lines": [
+                "This value participates in Effect Schema decoding and encoding.",
+                "Decode unknown boundary data before it enters the monetary kernel."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CurrencyDefinition",
+          "category": "Models and types",
+          "description": "Input fields used to define a currency. `minorPerMajor` and `cashIncrement` are counts of minor units.",
+          "signature": "export interface CurrencyDefinition<Code extends string = string, MinorPerMajor extends bigint = bigint, DisplayDigits extends number = number, CashIncrement extends bigint | undefined = bigint | undefined> {\n    readonly code: Code;\n    readonly minorPerMajor: MinorPerMajor;\n    readonly displayDigits: DisplayDigits;\n    readonly cashIncrement?: CashIncrement;\n    readonly numericCode?: string;\n    readonly name?: string;\n}",
+          "effectShapes": []
+        },
+        {
+          "name": "CurrencyFromStruct",
+          "category": "Schemas",
+          "description": "Schema that decodes the complete canonical currency struct into a validated Currency.",
+          "signature": "export declare const CurrencyFromStruct: Schema.decodeTo<Schema.declare<AnyCurrency, AnyCurrency>, Schema.Struct<{ readonly code: Schema.String; readonly minorPerMajor: Schema.String; readonly displayDigits: Schema.Int; readonly cashIncrement: Schema.optionalKey<Schema.String>; readonly numericCode: Schema.optionalKey<Schema.String>; readonly name: Schema.optionalKey<Schema.String>; }>, never, never>",
+          "effectShapes": [
+            {
+              "label": "Schema",
+              "lines": [
+                "This value participates in Effect Schema decoding and encoding.",
+                "Decode unknown boundary data before it enters the monetary kernel."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CurrencyStruct",
+          "category": "Models and types",
+          "description": "JSON-safe currency definition. Bigint fields are decimal strings, never JSON numbers.",
+          "signature": "export interface CurrencyStruct {\n    readonly code: string;\n    readonly minorPerMajor: string;\n    readonly displayDigits: number;\n    readonly cashIncrement?: string;\n    readonly numericCode?: string;\n    readonly name?: string;\n}",
+          "effectShapes": []
+        },
+        {
+          "name": "definitionSchema",
+          "category": "Schemas",
+          "description": "Schema for the JSON-safe currency definition before it becomes a Currency value.",
+          "signature": "export declare const definitionSchema: Schema.Struct<{ readonly code: Schema.String; readonly minorPerMajor: Schema.String; readonly displayDigits: Schema.Int; readonly cashIncrement: Schema.optionalKey<Schema.String>; readonly numericCode: Schema.optionalKey<Schema.String>; readonly name: Schema.optionalKey<Schema.String>; }>",
+          "effectShapes": [
+            {
+              "label": "Schema",
+              "lines": [
+                "This value participates in Effect Schema decoding and encoding.",
+                "Decode unknown boundary data before it enters the monetary kernel."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "displayDigits",
+          "category": "Accessors and encoding",
+          "description": "Returns the number of decimal digits used for exact display.",
+          "signature": "export declare const displayDigits: <C extends AnyCurrency>(currency: C) => C[\"displayDigits\"]",
+          "effectShapes": []
+        },
+        {
+          "name": "equals",
+          "category": "Operations",
+          "description": "Tests equality using all defining monetary fields, not the code alone.",
+          "signature": "export declare const equals: (left: AnyCurrency, right: AnyCurrency) => boolean",
+          "effectShapes": []
+        },
+        {
+          "name": "Equivalence",
+          "category": "Constants",
+          "description": "Effect Equivalence instance using the full defining monetary fields.",
+          "signature": "export declare const Equivalence: Equivalence_.Equivalence<AnyCurrency>",
+          "effectShapes": []
+        },
+        {
+          "name": "fingerprint",
+          "category": "Accessors and encoding",
+          "description": "Returns the canonical identity string used to detect conflicting definitions.",
+          "signature": "export declare const fingerprint: (currency: AnyCurrency) => string",
+          "effectShapes": []
+        },
+        {
+          "name": "FromDefinition",
+          "category": "Models and types",
+          "description": "Maps a literal CurrencyDefinition type to the corresponding invariant Currency type.",
+          "signature": "export type FromDefinition<D extends CurrencyDefinition> = Currency<D[\"code\"], D[\"minorPerMajor\"], D[\"displayDigits\"], D extends {\n    readonly cashIncrement: infer Cash extends bigint;\n} ? Cash : undefined>;",
+          "effectShapes": []
+        },
+        {
+          "name": "hash",
+          "category": "Operations",
+          "description": "Computes an Effect-compatible hash from the full currency fingerprint.",
+          "signature": "export declare const hash: (currency: AnyCurrency) => number",
+          "effectShapes": []
+        },
+        {
+          "name": "isCurrency",
+          "category": "Guards and predicates",
+          "description": "Checks whether an unknown value carries the Currency runtime type identifier.",
+          "signature": "export declare const isCurrency: (value: unknown) => value is AnyCurrency",
+          "effectShapes": []
+        },
+        {
+          "name": "make",
+          "category": "Constructors and adapters",
+          "description": "Safely validates a currency definition and returns either the precise Currency or a structured definition error.",
+          "signature": "export declare const make: <const D extends CurrencyDefinition>(definition: D) => Result.Result<FromDefinition<D>, DefinitionError>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `FromDefinition<D>`",
+                "Expected failure: `DefinitionError`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "makeCustom",
+          "category": "Constructors and adapters",
+          "description": "Readable alias of `make` for custom monetary units.",
+          "signature": "export declare const makeCustom: <const D extends CurrencyDefinition>(definition: D) => Result.Result<FromDefinition<D>, DefinitionError>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `FromDefinition<D>`",
+                "Expected failure: `DefinitionError`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "makeIso",
+          "category": "Constructors and adapters",
+          "description": "Validates an ISO-shaped three-uppercase-letter code and the full monetary definition. It does not claim the code exists in ISO 4217.",
+          "signature": "export declare const makeIso: <const D extends CurrencyDefinition>(definition: D) => Result.Result<FromDefinition<D>, DefinitionError>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `FromDefinition<D>`",
+                "Expected failure: `DefinitionError`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "makeUnsafe",
+          "category": "Constructors and adapters",
+          "description": "Creates a Currency from a trusted static definition and throws when that source-code definition is invalid.",
+          "signature": "export declare const makeUnsafe: <const D extends CurrencyDefinition>(definition: D) => FromDefinition<D>",
+          "effectShapes": []
+        },
+        {
+          "name": "MAX_CURRENCY_CODE_LENGTH",
+          "category": "Constants",
+          "description": "Maximum accepted currency-code length: 32 ASCII characters.",
+          "signature": "export declare const MAX_CURRENCY_CODE_LENGTH: 32",
+          "effectShapes": []
+        },
+        {
+          "name": "MAX_DISPLAY_DIGITS",
+          "category": "Constants",
+          "description": "Maximum accepted exact decimal display precision: 100 digits.",
+          "signature": "export declare const MAX_DISPLAY_DIGITS: 100",
+          "effectShapes": []
+        },
+        {
+          "name": "minorPerMajor",
+          "category": "Accessors and encoding",
+          "description": "Returns the positive number of minor units in one major unit.",
+          "signature": "export declare const minorPerMajor: <C extends AnyCurrency>(currency: C) => C[\"minorPerMajor\"]",
+          "effectShapes": []
+        },
+        {
+          "name": "toStruct",
+          "category": "Accessors and encoding",
+          "description": "Encodes the complete currency definition as a deterministic JSON-safe struct.",
+          "signature": "export declare const toStruct: (currency: AnyCurrency) => CurrencyStruct",
+          "effectShapes": []
+        },
+        {
+          "name": "TypeId",
+          "category": "Constants",
+          "description": "Unique runtime symbol and type used to identify Currency values.",
+          "signature": "export declare const TypeId: typeof CurrencyTypeId\nexport type TypeId = typeof CurrencyTypeId;",
+          "effectShapes": []
+        }
+      ]
+    },
+    {
+      "id": "CurrencyRegistry",
+      "importPath": "effect-money/CurrencyRegistry",
+      "description": "An immutable local mapping from currency codes to complete validated definitions.",
+      "symbols": [
+        {
+          "name": "add",
+          "category": "Operations",
+          "description": "Returns a registry containing one more currency. An equivalent duplicate is idempotent; a conflicting definition fails.",
+          "signature": "export declare const add: <C extends Currency.AnyCurrency, D extends Currency.AnyCurrency>(registry: CurrencyRegistry<C>, currency: D) => Result.Result<CurrencyRegistry<C | D>, CurrencyDefinitionConflict>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `CurrencyRegistry<C | D>`",
+                "Expected failure: `CurrencyDefinitionConflict`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CurrencyRegistry",
+          "category": "Models and types",
+          "description": "Immutable registry whose type tracks the union of currency definitions it may return.",
+          "signature": "export interface CurrencyRegistry<C extends Currency.AnyCurrency = Currency.AnyCurrency> extends Equal.Equal, Inspectable.Inspectable, Pipeable.Pipeable {\n    readonly [RegistryTypeId]: TypeId;\n    readonly [currenciesSymbol]: ReadonlyArray<C>;\n}",
+          "effectShapes": []
+        },
+        {
+          "name": "empty",
+          "category": "Constants",
+          "description": "The immutable empty registry. Its currency type is `never`.",
+          "signature": "export declare const empty: CurrencyRegistry<never>",
+          "effectShapes": []
+        },
+        {
+          "name": "get",
+          "category": "Accessors and encoding",
+          "description": "Looks up a code and returns `Some(currency)` or `None` when the code is absent.",
+          "signature": "export declare const get: <C extends Currency.AnyCurrency>(registry: CurrencyRegistry<C>, code: string) => Option.Option<C>",
+          "effectShapes": [
+            {
+              "label": "Option",
+              "lines": [
+                "Present value: `C`",
+                "`None` is normal absence, not a failure."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "has",
+          "category": "Guards and predicates",
+          "description": "Reports whether the registry contains a currency code.",
+          "signature": "export declare const has: (registry: CurrencyRegistry, code: string) => boolean",
+          "effectShapes": []
+        },
+        {
+          "name": "isCurrencyRegistry",
+          "category": "Guards and predicates",
+          "description": "Checks whether an unknown value carries the registry runtime type identifier.",
+          "signature": "export declare const isCurrencyRegistry: (value: unknown) => value is CurrencyRegistry",
+          "effectShapes": []
+        },
+        {
+          "name": "make",
+          "category": "Constructors and adapters",
+          "description": "Builds an immutable registry from currency definitions and rejects conflicting definitions with the same code.",
+          "signature": "export declare const make: <const C extends ReadonlyArray<Currency.AnyCurrency>>(currencies: C) => Result.Result<CurrencyRegistry<C[number]>, CurrencyDefinitionConflict>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `CurrencyRegistry<C[number]>`",
+                "Expected failure: `CurrencyDefinitionConflict`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "merge",
+          "category": "Operations",
+          "description": "Combines two registries without mutation and fails on a definition conflict.",
+          "signature": "export declare const merge: <A extends Currency.AnyCurrency, B extends Currency.AnyCurrency>(left: CurrencyRegistry<A>, right: CurrencyRegistry<B>) => Result.Result<CurrencyRegistry<A | B>, CurrencyDefinitionConflict>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `CurrencyRegistry<A | B>`",
+                "Expected failure: `CurrencyDefinitionConflict`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "remove",
+          "category": "Operations",
+          "description": "Returns a new registry without the named code. The original registry is unchanged.",
+          "signature": "export declare const remove: <C extends Currency.AnyCurrency>(registry: CurrencyRegistry<C>, code: string) => CurrencyRegistry<C>",
+          "effectShapes": []
+        },
+        {
+          "name": "TypeId",
+          "category": "Constants",
+          "description": "Unique runtime symbol and type used to identify CurrencyRegistry values.",
+          "signature": "export declare const TypeId: typeof RegistryTypeId\nexport type TypeId = typeof RegistryTypeId;",
+          "effectShapes": []
+        },
+        {
+          "name": "values",
+          "category": "Accessors and encoding",
+          "description": "Returns the registry's currency definitions in stable insertion order.",
+          "signature": "export declare const values: <C extends Currency.AnyCurrency>(registry: CurrencyRegistry<C>) => ReadonlyArray<C>",
+          "effectShapes": []
+        }
+      ]
+    },
+    {
+      "id": "Rational",
+      "importPath": "effect-money/Rational",
+      "description": "Canonical arbitrary-precision rational arithmetic used by percentages, division, rounding, and FX.",
+      "symbols": [
+        {
+          "name": "abs",
+          "category": "Operations",
+          "description": "Returns the non-negative magnitude of a Rational.",
+          "signature": "export declare const abs: (value: Rational) => Rational",
+          "effectShapes": []
+        },
+        {
+          "name": "add",
+          "category": "Operations",
+          "description": "Adds two rationals exactly. Supports direct and data-last calls.",
+          "signature": "export declare const add: { (right: Rational): (left: Rational) => Rational; (left: Rational, right: Rational): Rational; }",
+          "effectShapes": []
+        },
+        {
+          "name": "ceiling",
+          "category": "Operations",
+          "description": "Returns the least integer greater than or equal to the Rational.",
+          "signature": "export declare const ceiling: (value: Rational) => bigint",
+          "effectShapes": []
+        },
+        {
+          "name": "compare",
+          "category": "Operations",
+          "description": "Totally compares two rationals without floating point. Supports direct and data-last calls.",
+          "signature": "export declare const compare: { (right: Rational): (left: Rational) => Ordering.Ordering; (left: Rational, right: Rational): Ordering.Ordering; }",
+          "effectShapes": []
+        },
+        {
+          "name": "DecodeLimits",
+          "category": "Models and types",
+          "description": "Optional input-size limit used by rational string decoders.",
+          "signature": "export interface DecodeLimits {\n    readonly maximumDigits?: number;\n}",
+          "effectShapes": []
+        },
+        {
+          "name": "DEFAULT_MAX_INTEGER_DIGITS",
+          "category": "Constants",
+          "description": "Default untrusted integer-string limit: 1,024 digits before BigInt construction.",
+          "signature": "export declare const DEFAULT_MAX_INTEGER_DIGITS: 1024",
+          "effectShapes": []
+        },
+        {
+          "name": "divide",
+          "category": "Operations",
+          "description": "Divides exactly and returns DivisionByZero when the divisor is zero. Supports direct and data-last calls.",
+          "signature": "export declare const divide: { (divisor: Rational): (dividend: Rational) => Result.Result<Rational, DivisionByZero>; (dividend: Rational, divisor: Rational): Result.Result<Rational, DivisionByZero>; }",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `Rational`",
+                "Expected failure: `DivisionByZero`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "equals",
+          "category": "Operations",
+          "description": "Tests exact normalized equality. Supports direct and data-last calls.",
+          "signature": "export declare const equals: { (right: Rational): (left: Rational) => boolean; (left: Rational, right: Rational): boolean; }",
+          "effectShapes": []
+        },
+        {
+          "name": "Equivalence",
+          "category": "Constants",
+          "description": "Effect Equivalence instance for normalized rational equality.",
+          "signature": "export declare const Equivalence: Equivalence_.Equivalence<Rational>",
+          "effectShapes": []
+        },
+        {
+          "name": "floor",
+          "category": "Operations",
+          "description": "Returns the greatest integer less than or equal to the Rational.",
+          "signature": "export declare const floor: (value: Rational) => bigint",
+          "effectShapes": []
+        },
+        {
+          "name": "fromBigInt",
+          "category": "Constructors and adapters",
+          "description": "Creates an integer Rational with denominator one.",
+          "signature": "export declare const fromBigInt: (value: bigint) => Rational",
+          "effectShapes": []
+        },
+        {
+          "name": "fromDecimalString",
+          "category": "Constructors and adapters",
+          "description": "Parses the strict decimal grammar exactly and applies an early input-size limit.",
+          "signature": "export declare const fromDecimalString: (input: string, options?: DecodeLimits) => Result.Result<Rational, InvalidDecimalString | InputTooLarge>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `Rational`",
+                "Expected failure: `InvalidDecimalString | InputTooLarge`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fromSafeInteger",
+          "category": "Constructors and adapters",
+          "description": "Creates a Rational from a JavaScript number only after proving it is a safe integer.",
+          "signature": "export declare const fromSafeInteger: (value: number) => Result.Result<Rational, InvalidRational>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `Rational`",
+                "Expected failure: `InvalidRational`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "isInteger",
+          "category": "Guards and predicates",
+          "description": "Reports whether the normalized denominator is one.",
+          "signature": "export declare const isInteger: (value: Rational) => boolean",
+          "effectShapes": []
+        },
+        {
+          "name": "isRational",
+          "category": "Guards and predicates",
+          "description": "Checks whether an unknown value carries the Rational runtime type identifier.",
+          "signature": "export declare const isRational: (value: unknown) => value is Rational",
+          "effectShapes": []
+        },
+        {
+          "name": "isZero",
+          "category": "Guards and predicates",
+          "description": "Reports whether the numerator is zero.",
+          "signature": "export declare const isZero: (value: Rational) => boolean",
+          "effectShapes": []
+        },
+        {
+          "name": "make",
+          "category": "Constructors and adapters",
+          "description": "Safely normalizes a bigint numerator and denominator and rejects denominator zero.",
+          "signature": "export declare const make: (numerator: bigint, denominator?: bigint) => Result.Result<Rational, InvalidRational>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `Rational`",
+                "Expected failure: `InvalidRational`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "makeUnsafe",
+          "category": "Constructors and adapters",
+          "description": "Normalizes trusted bigint inputs and throws only when the denominator is zero.",
+          "signature": "export declare const makeUnsafe: (numerator: bigint, denominator?: bigint) => Rational",
+          "effectShapes": []
+        },
+        {
+          "name": "multiply",
+          "category": "Operations",
+          "description": "Multiplies two rationals exactly. Supports direct and data-last calls.",
+          "signature": "export declare const multiply: { (right: Rational): (left: Rational) => Rational; (left: Rational, right: Rational): Rational; }",
+          "effectShapes": []
+        },
+        {
+          "name": "negate",
+          "category": "Operations",
+          "description": "Returns the additive inverse.",
+          "signature": "export declare const negate: (value: Rational) => Rational",
+          "effectShapes": []
+        },
+        {
+          "name": "one",
+          "category": "Constants",
+          "description": "Canonical Rational value `1/1`.",
+          "signature": "export declare const one: Rational",
+          "effectShapes": []
+        },
+        {
+          "name": "Order",
+          "category": "Constants",
+          "description": "Effect total Order instance for Rational values.",
+          "signature": "export declare const Order: Order_.Order<Rational>",
+          "effectShapes": []
+        },
+        {
+          "name": "Rational",
+          "category": "Models and types",
+          "description": "Normalized rational value with a positive denominator and coprime bigint numerator and denominator. The same export name also provides the identity Schema.",
+          "signature": "export interface Rational extends Equal.Equal, Inspectable.Inspectable, Pipeable.Pipeable {\n    readonly [RationalTypeId]: TypeId;\n    readonly numerator: bigint;\n    readonly denominator: bigint;\n}\nexport declare const Rational: Schema.declare<Rational, Rational>",
+          "effectShapes": [
+            {
+              "label": "Schema",
+              "lines": [
+                "This value participates in Effect Schema decoding and encoding.",
+                "Decode unknown boundary data before it enters the monetary kernel."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "RationalFromDecimalString",
+          "category": "Schemas",
+          "description": "Default schema that decodes the strict canonical decimal-string grammar into an exact Rational.",
+          "signature": "export declare const RationalFromDecimalString: Schema.decodeTo<Schema.declare<Rational, Rational>, Schema.String, never, never>",
+          "effectShapes": [
+            {
+              "label": "Schema",
+              "lines": [
+                "This value participates in Effect Schema decoding and encoding.",
+                "Decode unknown boundary data before it enters the monetary kernel."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "RationalFromDecimalStringWith",
+          "category": "Schemas",
+          "description": "Builds the decimal-string schema with a caller-selected maximum digit count.",
+          "signature": "export declare const RationalFromDecimalStringWith: (options?: DecodeLimits) => Schema.decodeTo<Schema.declare<Rational, Rational>, Schema.String, never, never>",
+          "effectShapes": [
+            {
+              "label": "Schema",
+              "lines": [
+                "This value participates in Effect Schema decoding and encoding.",
+                "Decode unknown boundary data before it enters the monetary kernel."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "RationalFromStruct",
+          "category": "Schemas",
+          "description": "Default schema for the canonical numerator and denominator string struct.",
+          "signature": "export declare const RationalFromStruct: Schema.decodeTo<Schema.declare<Rational, Rational>, Schema.Struct<{ readonly numerator: Schema.String; readonly denominator: Schema.String; }>, never, never>",
+          "effectShapes": [
+            {
+              "label": "Schema",
+              "lines": [
+                "This value participates in Effect Schema decoding and encoding.",
+                "Decode unknown boundary data before it enters the monetary kernel."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "RationalFromStructWith",
+          "category": "Schemas",
+          "description": "Builds the canonical struct schema with a caller-selected maximum digit count.",
+          "signature": "export declare const RationalFromStructWith: (options?: DecodeLimits) => Schema.decodeTo<Schema.declare<Rational, Rational>, Schema.Struct<{ readonly numerator: Schema.String; readonly denominator: Schema.String; }>, never, never>",
+          "effectShapes": [
+            {
+              "label": "Schema",
+              "lines": [
+                "This value participates in Effect Schema decoding and encoding.",
+                "Decode unknown boundary data before it enters the monetary kernel."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "RationalStruct",
+          "category": "Models and types",
+          "description": "JSON-safe exact rational encoding with decimal-string numerator and denominator.",
+          "signature": "export interface RationalStruct {\n    readonly numerator: string;\n    readonly denominator: string;\n}",
+          "effectShapes": []
+        },
+        {
+          "name": "reciprocal",
+          "category": "Operations",
+          "description": "Swaps numerator and denominator and returns DivisionByZero for zero.",
+          "signature": "export declare const reciprocal: (value: Rational) => Result.Result<Rational, DivisionByZero>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `Rational`",
+                "Expected failure: `DivisionByZero`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "sign",
+          "category": "Accessors and encoding",
+          "description": "Returns `-1`, `0`, or `1` according to the Rational's sign.",
+          "signature": "export declare const sign: (value: Rational) => Ordering.Ordering",
+          "effectShapes": []
+        },
+        {
+          "name": "subtract",
+          "category": "Operations",
+          "description": "Subtracts two rationals exactly. Supports direct and data-last calls.",
+          "signature": "export declare const subtract: { (right: Rational): (left: Rational) => Rational; (left: Rational, right: Rational): Rational; }",
+          "effectShapes": []
+        },
+        {
+          "name": "toBigIntExact",
+          "category": "Accessors and encoding",
+          "description": "Returns `Some(bigint)` only when the Rational is an integer; otherwise returns `None`.",
+          "signature": "export declare const toBigIntExact: (value: Rational) => Option.Option<bigint>",
+          "effectShapes": [
+            {
+              "label": "Option",
+              "lines": [
+                "Present value: `bigint`",
+                "`None` is normal absence, not a failure."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "toDecimalStringExact",
+          "category": "Accessors and encoding",
+          "description": "Returns the exact finite base-10 expansion when it exists; recurring decimals return `None`.",
+          "signature": "export declare const toDecimalStringExact: (value: Rational) => Option.Option<string>",
+          "effectShapes": [
+            {
+              "label": "Option",
+              "lines": [
+                "Present value: `string`",
+                "`None` is normal absence, not a failure."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "toStruct",
+          "category": "Accessors and encoding",
+          "description": "Encodes the normalized numerator and denominator as decimal strings.",
+          "signature": "export declare const toStruct: (value: Rational) => RationalStruct",
+          "effectShapes": []
+        },
+        {
+          "name": "truncate",
+          "category": "Operations",
+          "description": "Removes the fractional part toward zero.",
+          "signature": "export declare const truncate: (value: Rational) => bigint",
+          "effectShapes": []
+        },
+        {
+          "name": "TypeId",
+          "category": "Constants",
+          "description": "Unique runtime symbol and type used to identify Rational values.",
+          "signature": "export declare const TypeId: typeof RationalTypeId\nexport type TypeId = typeof RationalTypeId;",
+          "effectShapes": []
+        },
+        {
+          "name": "zero",
+          "category": "Constants",
+          "description": "Canonical Rational value `0/1`.",
+          "signature": "export declare const zero: Rational",
+          "effectShapes": []
+        }
+      ]
+    },
+    {
+      "id": "Money",
+      "importPath": "effect-money/Money",
+      "description": "Discrete settleable money represented as an exact bigint count of a validated currency's minor units.",
+      "symbols": [
+        {
+          "name": "abs",
+          "category": "Operations",
+          "description": "Returns the non-negative monetary magnitude in the same currency.",
+          "signature": "export declare const abs: <C extends Currency.AnyCurrency>(money: Money<C>) => Money<C>",
+          "effectShapes": []
+        },
+        {
+          "name": "add",
+          "category": "Operations",
+          "description": "Adds money of the same precise currency. Invariant generics prevent currency-union widening.",
+          "signature": "export declare const add: <C extends Currency.AnyCurrency>(left: Money<C>, right: Money<NoInfer<C>>) => Money<C>",
+          "effectShapes": [
+            {
+              "label": "Type safety",
+              "lines": [
+                "`NoInfer` stops TypeScript from widening currencies to a union to bypass compatibility checks."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "addAny",
+          "category": "Operations",
+          "description": "Runtime-checked addition for dynamically typed Money values. It compares complete currency definitions.",
+          "signature": "export declare const addAny: (left: Money, right: Money) => Result.Result<Money, CurrencyMismatch>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `Money`",
+                "Expected failure: `CurrencyMismatch`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "allocate",
+          "category": "Operations",
+          "description": "Allocates the amount by non-negative bigint weights while conserving every minor unit.",
+          "signature": "export declare const allocate: <C extends Currency.AnyCurrency>(amount: Money<C>, weights: ReadonlyArray<bigint>) => Result.Result<readonly [Money<C>, ...Array<Money<C>>], AllocationError>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `readonly [Money<C>, ...Array<Money<C>>]`",
+                "Expected failure: `AllocationError`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "compare",
+          "category": "Operations",
+          "description": "Compares two amounts of the same precise currency.",
+          "signature": "export declare const compare: <C extends Currency.AnyCurrency>(left: Money<C>, right: Money<NoInfer<C>>) => -1 | 0 | 1",
+          "effectShapes": [
+            {
+              "label": "Type safety",
+              "lines": [
+                "`NoInfer` stops TypeScript from widening currencies to a union to bypass compatibility checks."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "compareAny",
+          "category": "Operations",
+          "description": "Runtime-checked comparison for dynamically typed Money values.",
+          "signature": "export declare const compareAny: (left: Money, right: Money) => Result.Result<-1 | 0 | 1, CurrencyMismatch>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `-1 | 0 | 1`",
+                "Expected failure: `CurrencyMismatch`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "currency",
+          "category": "Accessors and encoding",
+          "description": "Returns the precise Currency carried by the Money value.",
+          "signature": "export declare const currency: <C extends Currency.AnyCurrency>(money: Money<C>) => C",
+          "effectShapes": []
+        },
+        {
+          "name": "DecodeOptions",
+          "category": "Models and types",
+          "description": "Optional maximum digit count applied before monetary string decoders construct a BigInt.",
+          "signature": "export interface DecodeOptions {\n    readonly maximumDigits?: number;\n}",
+          "effectShapes": []
+        },
+        {
+          "name": "divide",
+          "category": "Operations",
+          "description": "Divides by an exact Rational and returns a MoneyFraction, or DivisionByZero.",
+          "signature": "export declare const divide: <C extends Currency.AnyCurrency>(money: Money<C>, divisor: Rational.Rational) => Result.Result<MoneyFraction.MoneyFraction<C>, DivisionByZero>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `MoneyFraction.MoneyFraction<C>`",
+                "Expected failure: `DivisionByZero`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "equals",
+          "category": "Operations",
+          "description": "Tests amount equality for two Money values of the same precise currency.",
+          "signature": "export declare const equals: <C extends Currency.AnyCurrency>(left: Money<C>, right: Money<NoInfer<C>>) => boolean",
+          "effectShapes": [
+            {
+              "label": "Type safety",
+              "lines": [
+                "`NoInfer` stops TypeScript from widening currencies to a union to bypass compatibility checks."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fromDynamicStruct",
+          "category": "Constructors and adapters",
+          "description": "Directly decodes a canonical dynamic struct through a registry and preserves structured failures before Schema wrapping.",
+          "signature": "export declare const fromDynamicStruct: <C extends Currency.AnyCurrency>(registry: CurrencyRegistry.CurrencyRegistry<C>, input: MoneyStruct, options?: DecodeOptions) => Result.Result<Money<C>, UnknownCurrency | InvalidIntegerString | InputTooLarge>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `Money<C>`",
+                "Expected failure: `UnknownCurrency | InvalidIntegerString | InputTooLarge`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fromMajorString",
+          "category": "Constructors and adapters",
+          "description": "Parses exact major units and fails when the value is not a whole number of minor units. It never rounds.",
+          "signature": "export declare const fromMajorString: <C extends Currency.AnyCurrency>(currency: C, input: string, options?: DecodeOptions) => Result.Result<Money<C>, InvalidDecimalString | InputTooLarge | InexactMinorUnit>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `Money<C>`",
+                "Expected failure: `InvalidDecimalString | InputTooLarge | InexactMinorUnit`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fromMinorString",
+          "category": "Constructors and adapters",
+          "description": "Parses a strict signed integer string as minor units with an early digit limit.",
+          "signature": "export declare const fromMinorString: <C extends Currency.AnyCurrency>(currency: C, input: string, options?: DecodeOptions) => Result.Result<Money<C>, InvalidIntegerString | InputTooLarge>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `Money<C>`",
+                "Expected failure: `InvalidIntegerString | InputTooLarge`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fromMinorUnits",
+          "category": "Constructors and adapters",
+          "description": "Creates Money from an exact bigint count of minor units.",
+          "signature": "export declare const fromMinorUnits: <C extends Currency.AnyCurrency>(currency: C, minorUnits: bigint) => MoneyValue<C>",
+          "effectShapes": []
+        },
+        {
+          "name": "isMoney",
+          "category": "Guards and predicates",
+          "description": "Checks whether an unknown value carries the Money runtime type identifier.",
+          "signature": "export declare const isMoney: (value: unknown) => value is MoneyValue",
+          "effectShapes": []
+        },
+        {
+          "name": "isNegative",
+          "category": "Guards and predicates",
+          "description": "Reports whether the minor-unit amount is below zero.",
+          "signature": "export declare const isNegative: (money: Money) => boolean",
+          "effectShapes": []
+        },
+        {
+          "name": "isPositive",
+          "category": "Guards and predicates",
+          "description": "Reports whether the minor-unit amount is above zero.",
+          "signature": "export declare const isPositive: (money: Money) => boolean",
+          "effectShapes": []
+        },
+        {
+          "name": "isZero",
+          "category": "Guards and predicates",
+          "description": "Reports whether the minor-unit amount is zero.",
+          "signature": "export declare const isZero: (money: Money) => boolean",
+          "effectShapes": []
+        },
+        {
+          "name": "make",
+          "category": "Constructors and adapters",
+          "description": "Creates Money from a validated Currency and an exact bigint minor-unit count.",
+          "signature": "export declare const make: <C extends Currency.AnyCurrency>(currency: C, minorUnits: bigint) => MoneyValue<C>",
+          "effectShapes": []
+        },
+        {
+          "name": "max",
+          "category": "Operations",
+          "description": "Returns the greater of two same-currency Money values.",
+          "signature": "export declare const max: <C extends Currency.AnyCurrency>(left: Money<C>, right: Money<NoInfer<C>>) => Money<C>",
+          "effectShapes": [
+            {
+              "label": "Type safety",
+              "lines": [
+                "`NoInfer` stops TypeScript from widening currencies to a union to bypass compatibility checks."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "min",
+          "category": "Operations",
+          "description": "Returns the lesser of two same-currency Money values.",
+          "signature": "export declare const min: <C extends Currency.AnyCurrency>(left: Money<C>, right: Money<NoInfer<C>>) => Money<C>",
+          "effectShapes": [
+            {
+              "label": "Type safety",
+              "lines": [
+                "`NoInfer` stops TypeScript from widening currencies to a union to bypass compatibility checks."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "minorUnits",
+          "category": "Accessors and encoding",
+          "description": "Returns the exact bigint minor-unit count.",
+          "signature": "export declare const minorUnits: (money: Money) => bigint",
+          "effectShapes": []
+        },
+        {
+          "name": "Money",
+          "category": "Models and types",
+          "description": "Immutable currency-indexed money value. The same export name also provides the fixed-currency identity Schema.",
+          "signature": "export type Money<C extends Currency.AnyCurrency = Currency.AnyCurrency> = MoneyValue<C>;\nexport declare const Money: <C extends Currency.AnyCurrency>(definition: C) => Schema.declare<Money<C>, Money<C>>",
+          "effectShapes": [
+            {
+              "label": "Schema",
+              "lines": [
+                "This value participates in Effect Schema decoding and encoding.",
+                "Decode unknown boundary data before it enters the monetary kernel."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MoneyFromDynamicStruct",
+          "category": "Schemas",
+          "description": "Builds a schema that resolves the encoded currency code through an explicit immutable registry.",
+          "signature": "export declare const MoneyFromDynamicStruct: <C extends Currency.AnyCurrency>(registry: CurrencyRegistry.CurrencyRegistry<C>, options?: DecodeOptions) => Schema.decodeTo<Schema.declare<Money<C>, Money<C>>, Schema.Struct<{ readonly currency: Schema.String; readonly amount: Schema.String; }>, never, never>",
+          "effectShapes": [
+            {
+              "label": "Schema",
+              "lines": [
+                "This value participates in Effect Schema decoding and encoding.",
+                "Decode unknown boundary data before it enters the monetary kernel."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MoneyFromMajorString",
+          "category": "Schemas",
+          "description": "Builds a fixed-currency schema that decodes an exact major-unit decimal string with no rounding.",
+          "signature": "export declare const MoneyFromMajorString: <C extends Currency.AnyCurrency>(definition: C, options?: DecodeOptions) => Schema.decodeTo<Schema.declare<Money<C>, Money<C>>, Schema.String, never, never>",
+          "effectShapes": [
+            {
+              "label": "Schema",
+              "lines": [
+                "This value participates in Effect Schema decoding and encoding.",
+                "Decode unknown boundary data before it enters the monetary kernel."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MoneyFromStruct",
+          "category": "Schemas",
+          "description": "Builds the canonical fixed-currency struct schema and rejects a mismatched encoded code.",
+          "signature": "export declare const MoneyFromStruct: <C extends Currency.AnyCurrency>(definition: C, options?: DecodeOptions) => Schema.decodeTo<Schema.declare<Money<C>, Money<C>>, Schema.Struct<{ readonly currency: Schema.Literal<string>; readonly amount: Schema.String; }>, never, never>",
+          "effectShapes": [
+            {
+              "label": "Schema",
+              "lines": [
+                "This value participates in Effect Schema decoding and encoding.",
+                "Decode unknown boundary data before it enters the monetary kernel."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MoneyStruct",
+          "category": "Models and types",
+          "description": "Canonical JSON-safe encoding: currency code plus a decimal string containing minor units.",
+          "signature": "export interface MoneyStruct {\n    readonly currency: string;\n    readonly amount: string;\n}",
+          "effectShapes": []
+        },
+        {
+          "name": "multiply",
+          "category": "Operations",
+          "description": "Multiplies Money by an exact Rational and returns MoneyFraction because the result may not be settleable.",
+          "signature": "export declare const multiply: <C extends Currency.AnyCurrency>(money: Money<C>, factor: Rational.Rational) => MoneyFraction.MoneyFraction<C>",
+          "effectShapes": []
+        },
+        {
+          "name": "negate",
+          "category": "Operations",
+          "description": "Returns the additive inverse in the same currency.",
+          "signature": "export declare const negate: <C extends Currency.AnyCurrency>(money: Money<C>) => Money<C>",
+          "effectShapes": []
+        },
+        {
+          "name": "Order",
+          "category": "Constants",
+          "description": "Builds an Effect total Order for money of one precise currency definition.",
+          "signature": "export declare const Order: <C extends Currency.AnyCurrency>() => Order_.Order<Money<C>>",
+          "effectShapes": []
+        },
+        {
+          "name": "ratio",
+          "category": "Operations",
+          "description": "Returns the exact dimensionless ratio of two same-currency amounts, or DivisionByZero.",
+          "signature": "export declare const ratio: <C extends Currency.AnyCurrency>(numerator: Money<C>, denominator: Money<NoInfer<C>>) => Result.Result<Rational.Rational, DivisionByZero>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `Rational.Rational`",
+                "Expected failure: `DivisionByZero`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            },
+            {
+              "label": "Type safety",
+              "lines": [
+                "`NoInfer` stops TypeScript from widening currencies to a union to bypass compatibility checks."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "subtract",
+          "category": "Operations",
+          "description": "Subtracts money of the same precise currency.",
+          "signature": "export declare const subtract: <C extends Currency.AnyCurrency>(left: Money<C>, right: Money<NoInfer<C>>) => Money<C>",
+          "effectShapes": [
+            {
+              "label": "Type safety",
+              "lines": [
+                "`NoInfer` stops TypeScript from widening currencies to a union to bypass compatibility checks."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "subtractAny",
+          "category": "Operations",
+          "description": "Runtime-checked subtraction for dynamically typed Money values.",
+          "signature": "export declare const subtractAny: (left: Money, right: Money) => Result.Result<Money, CurrencyMismatch>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `Money`",
+                "Expected failure: `CurrencyMismatch`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "sum",
+          "category": "Operations",
+          "description": "Sums any iterable using an explicit currency as the monetary identity, so an empty input is well typed.",
+          "signature": "export declare const sum: <C extends Currency.AnyCurrency>(currencyDefinition: C, values: Iterable<Money<NoInfer<C>>>) => Money<C>",
+          "effectShapes": [
+            {
+              "label": "Type safety",
+              "lines": [
+                "`NoInfer` stops TypeScript from widening currencies to a union to bypass compatibility checks."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "sumNonEmpty",
+          "category": "Operations",
+          "description": "Sums a non-empty same-currency collection and infers the currency from its first value.",
+          "signature": "export declare const sumNonEmpty: <C extends Currency.AnyCurrency>(values: readonly [Money<C>, ...Array<Money<NoInfer<C>>>]) => Money<C>",
+          "effectShapes": [
+            {
+              "label": "Type safety",
+              "lines": [
+                "`NoInfer` stops TypeScript from widening currencies to a union to bypass compatibility checks."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "toMajorString",
+          "category": "Accessors and encoding",
+          "description": "Formats exact canonical major units using the currency's display digits and no locale rules.",
+          "signature": "export declare const toMajorString: <C extends Currency.AnyCurrency>(money: Money<C>) => string",
+          "effectShapes": []
+        },
+        {
+          "name": "toMinorString",
+          "category": "Accessors and encoding",
+          "description": "Formats the bigint minor-unit amount as a canonical signed integer string.",
+          "signature": "export declare const toMinorString: (money: Money) => string",
+          "effectShapes": []
+        },
+        {
+          "name": "toStruct",
+          "category": "Accessors and encoding",
+          "description": "Encodes Money as the canonical currency-and-minor-unit-string struct.",
+          "signature": "export declare const toStruct: <C extends Currency.AnyCurrency>(money: Money<C>) => MoneyStruct",
+          "effectShapes": []
+        },
+        {
+          "name": "TypeId",
+          "category": "Constants",
+          "description": "Unique runtime symbol and type used to identify Money values.",
+          "signature": "export declare const TypeId: typeof MoneyTypeId\nexport type TypeId = typeof MoneyTypeId;",
+          "effectShapes": []
+        },
+        {
+          "name": "zero",
+          "category": "Constructors and adapters",
+          "description": "Creates zero Money in an explicit currency.",
+          "signature": "export declare const zero: <C extends Currency.AnyCurrency>(currency: C) => Money<C>",
+          "effectShapes": []
+        }
+      ]
+    },
+    {
+      "id": "MoneyFraction",
+      "importPath": "effect-money/MoneyFraction",
+      "description": "Exact rational minor units used for percentages, proration, division, and pre-settlement FX results.",
+      "symbols": [
+        {
+          "name": "abs",
+          "category": "Operations",
+          "description": "Returns the non-negative exact magnitude in the same currency.",
+          "signature": "export declare const abs: <C extends Currency.AnyCurrency>(fraction: MoneyFraction<C>) => MoneyFraction<C>",
+          "effectShapes": []
+        },
+        {
+          "name": "add",
+          "category": "Operations",
+          "description": "Adds two exact fractions of the same precise currency.",
+          "signature": "export declare const add: <C extends Currency.AnyCurrency>(left: MoneyFraction<C>, right: MoneyFraction<NoInfer<C>>) => MoneyFraction<C>",
+          "effectShapes": [
+            {
+              "label": "Type safety",
+              "lines": [
+                "`NoInfer` stops TypeScript from widening currencies to a union to bypass compatibility checks."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "compare",
+          "category": "Operations",
+          "description": "Compares two exact fractions of the same precise currency.",
+          "signature": "export declare const compare: <C extends Currency.AnyCurrency>(left: MoneyFraction<C>, right: MoneyFraction<NoInfer<C>>) => -1 | 0 | 1",
+          "effectShapes": [
+            {
+              "label": "Type safety",
+              "lines": [
+                "`NoInfer` stops TypeScript from widening currencies to a union to bypass compatibility checks."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "compareAny",
+          "category": "Operations",
+          "description": "Runtime-checked comparison for dynamically typed fractions.",
+          "signature": "export declare const compareAny: (left: MoneyFraction, right: MoneyFraction) => Result.Result<-1 | 0 | 1, CurrencyMismatch>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `-1 | 0 | 1`",
+                "Expected failure: `CurrencyMismatch`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "currency",
+          "category": "Accessors and encoding",
+          "description": "Returns the precise Currency carried by the fraction.",
+          "signature": "export declare const currency: <C extends Currency.AnyCurrency>(value: MoneyFraction<C>) => C",
+          "effectShapes": []
+        },
+        {
+          "name": "DecodeOptions",
+          "category": "Models and types",
+          "description": "Optional maximum digit count applied before fractional monetary string decoding.",
+          "signature": "export interface DecodeOptions {\n    readonly maximumDigits?: number;\n}",
+          "effectShapes": []
+        },
+        {
+          "name": "divide",
+          "category": "Operations",
+          "description": "Divides by an exact Rational and returns DivisionByZero for zero.",
+          "signature": "export declare const divide: <C extends Currency.AnyCurrency>(fraction: MoneyFraction<C>, divisor: Rational.Rational) => Result.Result<MoneyFraction<C>, DivisionByZero>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `MoneyFraction<C>`",
+                "Expected failure: `DivisionByZero`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fromDynamicStruct",
+          "category": "Constructors and adapters",
+          "description": "Directly decodes a canonical fraction struct through an immutable currency registry.",
+          "signature": "export declare const fromDynamicStruct: <C extends Currency.AnyCurrency>(registry: CurrencyRegistry.CurrencyRegistry<C>, input: MoneyFractionStruct, options?: DecodeOptions) => Result.Result<MoneyFraction<C>, UnknownCurrency | InvalidIntegerString | InputTooLarge | InvalidRational>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `MoneyFraction<C>`",
+                "Expected failure: `UnknownCurrency | InvalidIntegerString | InputTooLarge | InvalidRational`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fromMajorString",
+          "category": "Constructors and adapters",
+          "description": "Parses a strict exact major-unit decimal into rational minor units without requiring immediate settlement.",
+          "signature": "export declare const fromMajorString: <C extends Currency.AnyCurrency>(currency: C, input: string, options?: DecodeOptions) => Result.Result<MoneyFraction<C>, InvalidDecimalString | InputTooLarge>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `MoneyFraction<C>`",
+                "Expected failure: `InvalidDecimalString | InputTooLarge`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fromMoney",
+          "category": "Constructors and adapters",
+          "description": "Lifts discrete Money to a MoneyFraction with an integer rational value.",
+          "signature": "export declare const fromMoney: <C extends Currency.AnyCurrency>(money: MoneyValue<C>) => MoneyFraction<C>",
+          "effectShapes": []
+        },
+        {
+          "name": "isMoneyFraction",
+          "category": "Guards and predicates",
+          "description": "Checks whether an unknown value carries the MoneyFraction runtime type identifier.",
+          "signature": "export declare const isMoneyFraction: (value: unknown) => value is MoneyFraction",
+          "effectShapes": []
+        },
+        {
+          "name": "isSettleable",
+          "category": "Guards and predicates",
+          "description": "Reports whether the rational minor-unit value is already an integer.",
+          "signature": "export declare const isSettleable: <C extends Currency.AnyCurrency>(fraction: MoneyFraction<C>) => boolean",
+          "effectShapes": []
+        },
+        {
+          "name": "make",
+          "category": "Constructors and adapters",
+          "description": "Creates a MoneyFraction from a validated Currency and exact Rational minor-unit value.",
+          "signature": "export declare const make: <C extends Currency.AnyCurrency>(currency: C, value: Rational.Rational) => MoneyFraction<C>",
+          "effectShapes": []
+        },
+        {
+          "name": "MoneyFraction",
+          "category": "Models and types",
+          "description": "Immutable currency-indexed rational minor-unit amount. The same export name also provides the fixed-currency identity Schema.",
+          "signature": "export interface MoneyFraction<C extends Currency.AnyCurrency = Currency.AnyCurrency> extends Equal.Equal, Inspectable.Inspectable, Pipeable.Pipeable {\n    readonly [MoneyFractionTypeId]: TypeId;\n    readonly currency: C;\n    readonly value: Rational.Rational;\n    readonly _invariant: (currency: C) => C;\n}\nexport declare const MoneyFraction: <C extends Currency.AnyCurrency>(definition: C) => Schema.declare<MoneyFraction<C>, MoneyFraction<C>>",
+          "effectShapes": [
+            {
+              "label": "Schema",
+              "lines": [
+                "This value participates in Effect Schema decoding and encoding.",
+                "Decode unknown boundary data before it enters the monetary kernel."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MoneyFractionFromDynamicStruct",
+          "category": "Schemas",
+          "description": "Builds a schema that resolves the encoded currency through an immutable registry before decoding the fraction.",
+          "signature": "export declare const MoneyFractionFromDynamicStruct: <C extends Currency.AnyCurrency>(registry: CurrencyRegistry.CurrencyRegistry<C>, options?: DecodeOptions) => Schema.decodeTo<Schema.declare<MoneyFraction<C>, MoneyFraction<C>>, Schema.Struct<{ readonly currency: Schema.String; readonly numerator: Schema.String; readonly denominator: Schema.String; }>, never, never>",
+          "effectShapes": [
+            {
+              "label": "Schema",
+              "lines": [
+                "This value participates in Effect Schema decoding and encoding.",
+                "Decode unknown boundary data before it enters the monetary kernel."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MoneyFractionFromStruct",
+          "category": "Schemas",
+          "description": "Builds the canonical fixed-currency fraction schema and rejects a mismatched code.",
+          "signature": "export declare const MoneyFractionFromStruct: <C extends Currency.AnyCurrency>(definition: C, options?: DecodeOptions) => Schema.decodeTo<Schema.declare<MoneyFraction<C>, MoneyFraction<C>>, Schema.Struct<{ readonly currency: Schema.Literal<string>; readonly numerator: Schema.String; readonly denominator: Schema.String; }>, never, never>",
+          "effectShapes": [
+            {
+              "label": "Schema",
+              "lines": [
+                "This value participates in Effect Schema decoding and encoding.",
+                "Decode unknown boundary data before it enters the monetary kernel."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MoneyFractionStruct",
+          "category": "Models and types",
+          "description": "Canonical JSON-safe encoding with currency code and rational minor-unit numerator and denominator strings.",
+          "signature": "export interface MoneyFractionStruct {\n    readonly currency: string;\n    readonly numerator: string;\n    readonly denominator: string;\n}",
+          "effectShapes": []
+        },
+        {
+          "name": "multiply",
+          "category": "Operations",
+          "description": "Multiplies the exact fractional amount by a Rational.",
+          "signature": "export declare const multiply: <C extends Currency.AnyCurrency>(fraction: MoneyFraction<C>, factor: Rational.Rational) => MoneyFraction<C>",
+          "effectShapes": []
+        },
+        {
+          "name": "negate",
+          "category": "Operations",
+          "description": "Returns the additive inverse in the same currency.",
+          "signature": "export declare const negate: <C extends Currency.AnyCurrency>(fraction: MoneyFraction<C>) => MoneyFraction<C>",
+          "effectShapes": []
+        },
+        {
+          "name": "quantize",
+          "category": "Operations",
+          "description": "Settles the exact fraction using the supplied validated rounding policy. There is no default policy.",
+          "signature": "export declare const quantize: <C extends Currency.AnyCurrency>(fraction: MoneyFraction<C>, policy: Rounding.Policy) => MoneyValue<C>",
+          "effectShapes": []
+        },
+        {
+          "name": "subtract",
+          "category": "Operations",
+          "description": "Subtracts two exact fractions of the same precise currency.",
+          "signature": "export declare const subtract: <C extends Currency.AnyCurrency>(left: MoneyFraction<C>, right: MoneyFraction<NoInfer<C>>) => MoneyFraction<C>",
+          "effectShapes": [
+            {
+              "label": "Type safety",
+              "lines": [
+                "`NoInfer` stops TypeScript from widening currencies to a union to bypass compatibility checks."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "toMoneyExact",
+          "category": "Operations",
+          "description": "Returns Money only when the fraction is an integer number of minor units; otherwise returns InexactMoneyFraction.",
+          "signature": "export declare const toMoneyExact: <C extends Currency.AnyCurrency>(fraction: MoneyFraction<C>) => Result.Result<MoneyValue<C>, InexactMoneyFraction>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `MoneyValue<C>`",
+                "Expected failure: `InexactMoneyFraction`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "toStruct",
+          "category": "Accessors and encoding",
+          "description": "Encodes the currency and normalized rational minor-unit value as decimal strings.",
+          "signature": "export declare const toStruct: <C extends Currency.AnyCurrency>(fraction: MoneyFraction<C>) => MoneyFractionStruct",
+          "effectShapes": []
+        },
+        {
+          "name": "TypeId",
+          "category": "Constants",
+          "description": "Unique runtime symbol and type used to identify MoneyFraction values.",
+          "signature": "export declare const TypeId: typeof MoneyFractionTypeId\nexport type TypeId = typeof MoneyFractionTypeId;",
+          "effectShapes": []
+        },
+        {
+          "name": "value",
+          "category": "Accessors and encoding",
+          "description": "Returns the exact Rational count of minor units.",
+          "signature": "export declare const value: <C extends Currency.AnyCurrency>(fraction: MoneyFraction<C>) => Rational.Rational",
+          "effectShapes": []
+        }
+      ]
+    },
+    {
+      "id": "Rounding",
+      "importPath": "effect-money/Rounding",
+      "description": "Explicit, sign-correct rational rounding and quantization to a positive minor-unit increment.",
+      "symbols": [
+        {
+          "name": "awayFromZero",
+          "category": "Constants",
+          "description": "Rounds every non-integer away from zero.",
+          "signature": "export declare const awayFromZero: \"away-from-zero\"",
+          "effectShapes": []
+        },
+        {
+          "name": "cash",
+          "category": "Constructors and adapters",
+          "description": "Builds a policy from a currency's declared cash increment and fails when none is defined.",
+          "signature": "export declare const cash: <C extends Currency.AnyCurrency>(currency: C, mode: RoundingMode) => Result.Result<Policy, InvalidCurrencyDefinition>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `Policy`",
+                "Expected failure: `InvalidCurrencyDefinition`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ceiling",
+          "category": "Constants",
+          "description": "Rounds to the least integer not below the exact value.",
+          "signature": "export declare const ceiling: \"ceiling\"",
+          "effectShapes": []
+        },
+        {
+          "name": "currencyMinorUnit",
+          "category": "Constructors and adapters",
+          "description": "Builds a policy with increment one for ordinary minor-unit settlement.",
+          "signature": "export declare const currencyMinorUnit: (mode: RoundingMode) => Policy",
+          "effectShapes": []
+        },
+        {
+          "name": "floor",
+          "category": "Constants",
+          "description": "Rounds to the greatest integer not above the exact value.",
+          "signature": "export declare const floor: \"floor\"",
+          "effectShapes": []
+        },
+        {
+          "name": "halfAwayFromZero",
+          "category": "Constants",
+          "description": "Rounds to the nearest integer; exact halves go away from zero.",
+          "signature": "export declare const halfAwayFromZero: \"half-away-from-zero\"",
+          "effectShapes": []
+        },
+        {
+          "name": "halfEven",
+          "category": "Constants",
+          "description": "Rounds to the nearest integer; exact halves choose an even quotient.",
+          "signature": "export declare const halfEven: \"half-even\"",
+          "effectShapes": []
+        },
+        {
+          "name": "halfOdd",
+          "category": "Constants",
+          "description": "Rounds to the nearest integer; exact halves choose an odd quotient.",
+          "signature": "export declare const halfOdd: \"half-odd\"",
+          "effectShapes": []
+        },
+        {
+          "name": "halfTowardZero",
+          "category": "Constants",
+          "description": "Rounds to the nearest integer; exact halves go toward zero.",
+          "signature": "export declare const halfTowardZero: \"half-toward-zero\"",
+          "effectShapes": []
+        },
+        {
+          "name": "isPolicy",
+          "category": "Guards and predicates",
+          "description": "Checks whether an unknown value carries the rounding-policy runtime type identifier.",
+          "signature": "export declare const isPolicy: (value: unknown) => value is Policy",
+          "effectShapes": []
+        },
+        {
+          "name": "policy",
+          "category": "Constructors and adapters",
+          "description": "Safely validates that an increment is positive and returns a rounding policy or InvalidRoundingIncrement.",
+          "signature": "export declare const policy: (input: PolicyInput) => Result.Result<Policy, InvalidRoundingIncrement>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `Policy`",
+                "Expected failure: `InvalidRoundingIncrement`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Policy",
+          "category": "Models and types",
+          "description": "Validated immutable pairing of a rounding mode and positive minor-unit increment.",
+          "signature": "export interface Policy extends Equal.Equal, Inspectable.Inspectable, Pipeable.Pipeable {\n    readonly [RoundingPolicyTypeId]: TypeId;\n    readonly mode: RoundingMode;\n    readonly increment: bigint;\n}",
+          "effectShapes": []
+        },
+        {
+          "name": "PolicyInput",
+          "category": "Models and types",
+          "description": "Input fields accepted by the safe and trusted rounding-policy constructors.",
+          "signature": "export interface PolicyInput {\n    readonly mode: RoundingMode;\n    readonly increment: bigint;\n}",
+          "effectShapes": []
+        },
+        {
+          "name": "policyUnsafe",
+          "category": "Constructors and adapters",
+          "description": "Builds a policy from trusted static input and throws when the increment is not positive.",
+          "signature": "export declare const policyUnsafe: (input: PolicyInput) => Policy",
+          "effectShapes": []
+        },
+        {
+          "name": "round",
+          "category": "Operations",
+          "description": "Quantizes exact rational minor units to an integer multiple of the policy increment without using number.",
+          "signature": "export declare const round: (value: Rational.Rational, rounding: Policy) => bigint",
+          "effectShapes": []
+        },
+        {
+          "name": "RoundingMode",
+          "category": "Models and types",
+          "description": "Union of the eight mathematically named rounding modes.",
+          "signature": "export type RoundingMode = typeof towardZero | typeof awayFromZero | typeof floor | typeof ceiling | typeof halfTowardZero | typeof halfAwayFromZero | typeof halfEven | typeof halfOdd;",
+          "effectShapes": []
+        },
+        {
+          "name": "toIncrement",
+          "category": "Constructors and adapters",
+          "description": "Alias of the safe `policy` constructor, emphasizing increment quantization.",
+          "signature": "export declare const toIncrement: (input: PolicyInput) => Result.Result<Policy, InvalidRoundingIncrement>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `Policy`",
+                "Expected failure: `InvalidRoundingIncrement`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "towardZero",
+          "category": "Constants",
+          "description": "Drops fractional magnitude toward zero.",
+          "signature": "export declare const towardZero: \"toward-zero\"",
+          "effectShapes": []
+        },
+        {
+          "name": "TypeId",
+          "category": "Constants",
+          "description": "Unique runtime symbol and type used to identify rounding policies.",
+          "signature": "export declare const TypeId: typeof RoundingPolicyTypeId\nexport type TypeId = typeof RoundingPolicyTypeId;",
+          "effectShapes": []
+        }
+      ]
+    },
+    {
+      "id": "Allocation",
+      "importPath": "effect-money/Allocation",
+      "description": "Deterministic largest-remainder allocation that exactly conserves a discrete amount.",
+      "symbols": [
+        {
+          "name": "allocate",
+          "category": "Operations",
+          "description": "Allocates by non-negative bigint weights, gives largest remainders first, breaks ties by input order, and preserves sign symmetry.",
+          "signature": "export declare const allocate: <C extends Currency.AnyCurrency>(amount: Money.Money<C>, weights: ReadonlyArray<bigint>) => Result.Result<readonly [Money.Money<C>, ...Array<Money.Money<C>>], AllocationError>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `readonly [Money.Money<C>, ...Array<Money.Money<C>>]`",
+                "Expected failure: `AllocationError`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "allocateStable",
+          "category": "Operations",
+          "description": "Alias of `allocate` that highlights the stable input-order tie rule.",
+          "signature": "export declare const allocateStable: <C extends Currency.AnyCurrency>(amount: Money.Money<C>, weights: ReadonlyArray<bigint>) => Result.Result<readonly [Money.Money<C>, ...Array<Money.Money<C>>], AllocationError>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `readonly [Money.Money<C>, ...Array<Money.Money<C>>]`",
+                "Expected failure: `AllocationError`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "AllocationError",
+          "category": "Models and types",
+          "description": "Failure union for empty weights, negative weights, and an all-zero weight total.",
+          "signature": "export declare const AllocationError: any",
+          "effectShapes": []
+        }
+      ]
+    },
+    {
+      "id": "ExchangeRate",
+      "importPath": "effect-money/ExchangeRate",
+      "description": "Positive exact directed rates, subdivision-aware conversion, and timestamped quote evidence.",
+      "symbols": [
+        {
+          "name": "compose",
+          "category": "Operations",
+          "description": "Composes A-to-B with B-to-C into A-to-C. The middle currency must match at compile time.",
+          "signature": "export declare const compose: <A extends Currency.AnyCurrency, B extends Currency.AnyCurrency, C extends Currency.AnyCurrency>(first: ExchangeRate<A, B>, second: ExchangeRate<NoInfer<B>, C>) => ExchangeRate<A, C>",
+          "effectShapes": [
+            {
+              "label": "Type safety",
+              "lines": [
+                "`NoInfer` stops TypeScript from widening currencies to a union to bypass compatibility checks."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "composeAny",
+          "category": "Operations",
+          "description": "Runtime-checked composition for dynamically typed rates.",
+          "signature": "export declare const composeAny: (first: ExchangeRate, second: ExchangeRate) => Result.Result<ExchangeRate, ExchangeRateCurrencyMismatch>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `ExchangeRate`",
+                "Expected failure: `ExchangeRateCurrencyMismatch`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "convert",
+          "category": "Operations",
+          "description": "Converts and settles Money using an explicit rounding policy, returning target-currency Money.",
+          "signature": "export declare const convert: <From extends Currency.AnyCurrency, To extends Currency.AnyCurrency>(exchangeRate: ExchangeRate<From, To>, money: Money.Money<NoInfer<From>>, policy: Rounding.Policy) => Money.Money<To>",
+          "effectShapes": [
+            {
+              "label": "Type safety",
+              "lines": [
+                "`NoInfer` stops TypeScript from widening currencies to a union to bypass compatibility checks."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "convertExact",
+          "category": "Operations",
+          "description": "Converts Money with the directed rate and both subdivisions, returning an exact target-currency MoneyFraction without rounding.",
+          "signature": "export declare const convertExact: <From extends Currency.AnyCurrency, To extends Currency.AnyCurrency>(exchangeRate: ExchangeRate<From, To>, money: Money.Money<NoInfer<From>>) => MoneyFraction.MoneyFraction<To>",
+          "effectShapes": [
+            {
+              "label": "Type safety",
+              "lines": [
+                "`NoInfer` stops TypeScript from widening currencies to a union to bypass compatibility checks."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ExchangeRate",
+          "category": "Models and types",
+          "description": "Immutable directed rate from one precise Currency to another. The same export name also builds the fixed-pair identity Schema.",
+          "signature": "export interface ExchangeRate<From extends Currency.AnyCurrency = Currency.AnyCurrency, To extends Currency.AnyCurrency = Currency.AnyCurrency> extends Equal.Equal, Inspectable.Inspectable, Pipeable.Pipeable {\n    readonly [ExchangeRateTypeId]: TypeId;\n    readonly from: From;\n    readonly to: To;\n    readonly rate: Rational.Rational;\n    readonly _invariant: (pair: readonly [From, To]) => readonly [From, To];\n}\nexport declare const ExchangeRate: <From extends Currency.AnyCurrency, To extends Currency.AnyCurrency>(from: From, to: To) => Schema.declare<ExchangeRate<From, To>, ExchangeRate<From, To>>",
+          "effectShapes": [
+            {
+              "label": "Schema",
+              "lines": [
+                "This value participates in Effect Schema decoding and encoding.",
+                "Decode unknown boundary data before it enters the monetary kernel."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ExchangeRateFromStruct",
+          "category": "Schemas",
+          "description": "Builds the canonical fixed-pair rate schema with exact numerator and denominator strings.",
+          "signature": "export declare const ExchangeRateFromStruct: <From extends Currency.AnyCurrency, To extends Currency.AnyCurrency>(from: From, to: To) => Schema.decodeTo<Schema.declare<ExchangeRate<From, To>, ExchangeRate<From, To>>, Schema.Struct<{ readonly from: Schema.Literal<string>; readonly to: Schema.Literal<string>; readonly numerator: Schema.String; readonly denominator: Schema.String; }>, never, never>",
+          "effectShapes": [
+            {
+              "label": "Schema",
+              "lines": [
+                "This value participates in Effect Schema decoding and encoding.",
+                "Decode unknown boundary data before it enters the monetary kernel."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ExchangeRateInput",
+          "category": "Models and types",
+          "description": "Input fields for constructing a positive directed exact rate.",
+          "signature": "export interface ExchangeRateInput<From extends Currency.AnyCurrency, To extends Currency.AnyCurrency> {\n    readonly from: From;\n    readonly to: To;\n    readonly rate: Rational.Rational;\n}",
+          "effectShapes": []
+        },
+        {
+          "name": "ExchangeRateQuote",
+          "category": "Models and types",
+          "description": "A directed rate plus UTC observation time, provenance source, and quote kind. The same export name builds its fixed-pair Schema.",
+          "signature": "export interface ExchangeRateQuote<From extends Currency.AnyCurrency = Currency.AnyCurrency, To extends Currency.AnyCurrency = Currency.AnyCurrency> extends Equal.Equal, Inspectable.Inspectable, Pipeable.Pipeable {\n    readonly [ExchangeRateQuoteTypeId]: QuoteTypeId;\n    readonly rate: ExchangeRate<From, To>;\n    readonly observedAt: DateTime.Utc;\n    readonly source: string;\n    readonly kind: RateKind;\n    readonly _invariant: (pair: readonly [From, To]) => readonly [From, To];\n}\nexport declare const ExchangeRateQuote: <From extends Currency.AnyCurrency, To extends Currency.AnyCurrency>(from: From, to: To) => Schema.decodeTo<Schema.declare<ExchangeRateQuote<From, To>, ExchangeRateQuote<From, To>>, Schema.Struct<{ readonly rate: Schema.decodeTo<Schema.declare<ExchangeRate<From, To>, ExchangeRate<From, To>>, Schema.Struct<{ readonly from: Schema.Literal<string>; readonly to: Schema.Literal<string>; readonly numerator: Schema.String; readonly denominator: Schema.String; }>, never, never>; readonly observedAt: Schema.DateTimeUtcFromString; readonly source: Schema.String; readonly kind: Schema.Literals<readonly [\"mid\", \"bid\", \"ask\", \"settlement\"]>; }>, never, never>",
+          "effectShapes": [
+            {
+              "label": "Schema",
+              "lines": [
+                "This value participates in Effect Schema decoding and encoding.",
+                "Decode unknown boundary data before it enters the monetary kernel."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ExchangeRateQuoteFromStruct",
+          "category": "Schemas",
+          "description": "Alias of the canonical fixed-pair quote schema factory.",
+          "signature": "export declare const ExchangeRateQuoteFromStruct: <From extends Currency.AnyCurrency, To extends Currency.AnyCurrency>(from: From, to: To) => Schema.decodeTo<Schema.declare<ExchangeRateQuote<From, To>, ExchangeRateQuote<From, To>>, Schema.Struct<{ readonly rate: Schema.decodeTo<Schema.declare<ExchangeRate<From, To>, ExchangeRate<From, To>>, Schema.Struct<{ readonly from: Schema.Literal<string>; readonly to: Schema.Literal<string>; readonly numerator: Schema.String; readonly denominator: Schema.String; }>, never, never>; readonly observedAt: Schema.DateTimeUtcFromString; readonly source: Schema.String; readonly kind: Schema.Literals<readonly [\"mid\", \"bid\", \"ask\", \"settlement\"]>; }>, never, never>",
+          "effectShapes": [
+            {
+              "label": "Schema",
+              "lines": [
+                "This value participates in Effect Schema decoding and encoding.",
+                "Decode unknown boundary data before it enters the monetary kernel."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ExchangeRateQuoteStruct",
+          "category": "Models and types",
+          "description": "JSON-safe quote encoding containing the exact rate struct, UTC string, source, and kind.",
+          "signature": "export interface ExchangeRateQuoteStruct {\n    readonly rate: ExchangeRateStruct;\n    readonly observedAt: string;\n    readonly source: string;\n    readonly kind: RateKind;\n}",
+          "effectShapes": []
+        },
+        {
+          "name": "ExchangeRateStruct",
+          "category": "Models and types",
+          "description": "JSON-safe directed rate encoding with currency codes and rational string fields.",
+          "signature": "export interface ExchangeRateStruct {\n    readonly from: string;\n    readonly to: string;\n    readonly numerator: string;\n    readonly denominator: string;\n}",
+          "effectShapes": []
+        },
+        {
+          "name": "identity",
+          "category": "Constructors and adapters",
+          "description": "Creates the same-currency rate one.",
+          "signature": "export declare const identity: <C extends Currency.AnyCurrency>(currency: C) => ExchangeRate<C, C>",
+          "effectShapes": []
+        },
+        {
+          "name": "invert",
+          "category": "Operations",
+          "description": "Returns the reciprocal rate and swaps its type direction.",
+          "signature": "export declare const invert: <From extends Currency.AnyCurrency, To extends Currency.AnyCurrency>(value: ExchangeRate<From, To>) => ExchangeRate<To, From>",
+          "effectShapes": []
+        },
+        {
+          "name": "isExchangeRate",
+          "category": "Guards and predicates",
+          "description": "Checks whether an unknown value carries the ExchangeRate runtime type identifier.",
+          "signature": "export declare const isExchangeRate: (value: unknown) => value is ExchangeRate",
+          "effectShapes": []
+        },
+        {
+          "name": "isExchangeRateQuote",
+          "category": "Guards and predicates",
+          "description": "Checks whether an unknown value carries the quote runtime type identifier.",
+          "signature": "export declare const isExchangeRateQuote: (value: unknown) => value is ExchangeRateQuote",
+          "effectShapes": []
+        },
+        {
+          "name": "make",
+          "category": "Constructors and adapters",
+          "description": "Safely creates a rate and rejects zero or negative rational values.",
+          "signature": "export declare const make: <From extends Currency.AnyCurrency, To extends Currency.AnyCurrency>(input: ExchangeRateInput<From, To>) => Result.Result<ExchangeRate<From, To>, InvalidExchangeRate>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `ExchangeRate<From, To>`",
+                "Expected failure: `InvalidExchangeRate`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "makeUnsafe",
+          "category": "Constructors and adapters",
+          "description": "Creates a rate from trusted static input and throws when the rate is not positive.",
+          "signature": "export declare const makeUnsafe: <From extends Currency.AnyCurrency, To extends Currency.AnyCurrency>(input: ExchangeRateInput<From, To>) => ExchangeRate<From, To>",
+          "effectShapes": []
+        },
+        {
+          "name": "quote",
+          "category": "Constructors and adapters",
+          "description": "Attaches observation time, source, and kind to a validated directed rate.",
+          "signature": "export declare const quote: <From extends Currency.AnyCurrency, To extends Currency.AnyCurrency>(input: QuoteInput<From, To>) => ExchangeRateQuote<From, To>",
+          "effectShapes": []
+        },
+        {
+          "name": "QuoteInput",
+          "category": "Models and types",
+          "description": "Input fields required to attach evidence to a validated ExchangeRate.",
+          "signature": "export interface QuoteInput<From extends Currency.AnyCurrency, To extends Currency.AnyCurrency> {\n    readonly rate: ExchangeRate<From, To>;\n    readonly observedAt: DateTime.Utc;\n    readonly source: string;\n    readonly kind: RateKind;\n}",
+          "effectShapes": []
+        },
+        {
+          "name": "QuoteTypeId",
+          "category": "Constants",
+          "description": "Unique runtime symbol and type used to identify ExchangeRateQuote values.",
+          "signature": "export declare const QuoteTypeId: typeof ExchangeRateQuoteTypeId\nexport type QuoteTypeId = typeof ExchangeRateQuoteTypeId;",
+          "effectShapes": []
+        },
+        {
+          "name": "RateKind",
+          "category": "Models and types",
+          "description": "Supported evidence labels: mid, bid, ask, or settlement.",
+          "signature": "export type RateKind = \"mid\" | \"bid\" | \"ask\" | \"settlement\";",
+          "effectShapes": []
+        },
+        {
+          "name": "toStruct",
+          "category": "Accessors and encoding",
+          "description": "Encodes a directed rate as currency codes and normalized rational strings.",
+          "signature": "export declare const toStruct: <From extends Currency.AnyCurrency, To extends Currency.AnyCurrency>(value: ExchangeRate<From, To>) => ExchangeRateStruct",
+          "effectShapes": []
+        },
+        {
+          "name": "TypeId",
+          "category": "Constants",
+          "description": "Unique runtime symbol and type used to identify ExchangeRate values.",
+          "signature": "export declare const TypeId: typeof ExchangeRateTypeId\nexport type TypeId = typeof ExchangeRateTypeId;",
+          "effectShapes": []
+        }
+      ]
+    },
+    {
+      "id": "FxRates",
+      "importPath": "effect-money/FxRates",
+      "description": "An Effect capability for obtaining explicit, timestamped, provenance-carrying rate evidence.",
+      "symbols": [
+        {
+          "name": "FxRateError",
+          "category": "Models and types",
+          "description": "Typed service failure union covering missing, unsupported, stale, failed, and invalid provider rates.",
+          "signature": "export type FxRateError = RateNotFound | UnsupportedCurrencyPair | StaleRate | ProviderFailure | InvalidProviderRate;",
+          "effectShapes": []
+        },
+        {
+          "name": "FxRates",
+          "category": "Models and types",
+          "description": "Effect Context service whose `quote` operation obtains a directed ExchangeRateQuote. The core package supplies no network provider.",
+          "signature": "export declare class FxRates extends FxRates_base {}",
+          "effectShapes": []
+        },
+        {
+          "name": "FxRatesShape",
+          "category": "Models and types",
+          "description": "Service interface implemented by FX providers.",
+          "signature": "export interface FxRatesShape {\n    readonly quote: <From extends Currency.AnyCurrency, To extends Currency.AnyCurrency>(from: From, to: To, options?: QuoteOptions) => Effect.Effect<ExchangeRate.ExchangeRateQuote<From, To>, FxRateError>;\n}",
+          "effectShapes": [
+            {
+              "label": "Effect",
+              "lines": [
+                "Success: `ExchangeRate.ExchangeRateQuote<From, To>`",
+                "Expected error: `FxRateError`",
+                "Requirements: `never`",
+                "The effect is lazy. The library does not run it for you."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "layerConstant",
+          "category": "Constructors and adapters",
+          "description": "Provides FxRates from one fixed quote, with the same optional explicit inversion behavior as the table layer.",
+          "signature": "export declare const layerConstant: <From extends Currency.AnyCurrency, To extends Currency.AnyCurrency>(value: ExchangeRate.ExchangeRateQuote<From, To>, options?: TableOptions) => Layer.Layer<FxRates>",
+          "effectShapes": [
+            {
+              "label": "Layer",
+              "lines": [
+                "Provides: `FxRates`",
+                "Expected error: `never`",
+                "Requirements: `never`"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "layerFromTable",
+          "category": "Constructors and adapters",
+          "description": "Provides a deterministic table-backed FxRates service using the Effect clock, exact pair lookup, newest eligible evidence, and no triangulation.",
+          "signature": "export declare const layerFromTable: (table: ReadonlyArray<AnyQuote>, tableOptions?: TableOptions) => Layer.Layer<FxRates>",
+          "effectShapes": [
+            {
+              "label": "Layer",
+              "lines": [
+                "Provides: `FxRates`",
+                "Expected error: `never`",
+                "Requirements: `never`"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "QuoteOptions",
+          "category": "Models and types",
+          "description": "Optional requested observation cutoff, quote kind, and maximum allowed age.",
+          "signature": "export interface QuoteOptions {\n    readonly at?: DateTime.Utc;\n    readonly kind?: ExchangeRate.RateKind;\n    readonly maximumAge?: Duration.Duration;\n}",
+          "effectShapes": []
+        },
+        {
+          "name": "TableOptions",
+          "category": "Models and types",
+          "description": "Options for deterministic in-memory layers. Automatic inversion is disabled unless explicitly enabled.",
+          "signature": "export interface TableOptions {\n    /** Disabled by default. Inversion is exact but must be requested explicitly. */\n    readonly automaticInversion?: boolean;\n}",
+          "effectShapes": []
+        }
+      ]
+    },
+    {
+      "id": "Format",
+      "importPath": "effect-money/Format",
+      "description": "Exact canonical strings and carefully bounded locale-aware display without full-amount number conversion.",
+      "symbols": [
+        {
+          "name": "intl",
+          "category": "Operations",
+          "description": "Uses host Intl for locale affixes and grouping while preserving the complete bigint amount and exact fractional digits.",
+          "signature": "export declare const intl: <C extends Currency.AnyCurrency>(money: Money.Money<C>, locale: string | ReadonlyArray<string>, options?: IntlOptions) => Result.Result<string, FormattingError>",
+          "effectShapes": [
+            {
+              "label": "Result",
+              "lines": [
+                "Success: `string`",
+                "Expected failure: `FormattingError`",
+                "This operation is synchronous. Expected failures are values, not thrown errors."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "IntlOptions",
+          "category": "Models and types",
+          "description": "Supported locale output options: grouping, currency display, currency sign, and sign display.",
+          "signature": "export interface IntlOptions {\n    readonly useGrouping?: Intl.NumberFormatOptions[\"useGrouping\"];\n    readonly currencyDisplay?: \"code\" | \"symbol\" | \"narrowSymbol\";\n    readonly currencySign?: \"standard\" | \"accounting\";\n    readonly signDisplay?: Intl.NumberFormatOptions[\"signDisplay\"];\n}",
+          "effectShapes": []
+        },
+        {
+          "name": "Parts",
+          "category": "Models and types",
+          "description": "Exact canonical pieces: currency code, sign, integer digits, and fractional digits.",
+          "signature": "export interface Parts {\n    readonly currency: string;\n    readonly sign: \"-\" | \"\";\n    readonly integer: string;\n    readonly fraction: string;\n}",
+          "effectShapes": []
+        },
+        {
+          "name": "toMajorString",
+          "category": "Accessors and encoding",
+          "description": "Returns the exact canonical major-unit string. This is an alias of Money.toMajorString.",
+          "signature": "export declare const toMajorString: <C extends Currency.AnyCurrency>(money: Money.Money<C>) => string",
+          "effectShapes": []
+        },
+        {
+          "name": "toMinorString",
+          "category": "Accessors and encoding",
+          "description": "Returns the exact canonical minor-unit integer string. This is an alias of Money.toMinorString.",
+          "signature": "export declare const toMinorString: (money: Money.Money) => string",
+          "effectShapes": []
+        },
+        {
+          "name": "toParts",
+          "category": "Accessors and encoding",
+          "description": "Splits exact canonical output into stable sign, integer, and fraction fields.",
+          "signature": "export declare const toParts: <C extends Currency.AnyCurrency>(money: Money.Money<C>) => Parts",
+          "effectShapes": []
+        }
+      ]
+    },
+    {
+      "id": "Errors",
+      "importPath": "effect-money/Errors",
+      "description": "Schema-backed tagged errors for every expected construction, arithmetic, allocation, FX, and formatting failure.",
+      "symbols": [
+        {
+          "name": "CurrencyDefinitionConflict",
+          "category": "Models and types",
+          "description": "A registry already holds the code with different defining fields. Fields: code, existingFingerprint, incomingFingerprint.",
+          "signature": "export declare class CurrencyDefinitionConflict extends CurrencyDefinitionConflict_base {}",
+          "effectShapes": []
+        },
+        {
+          "name": "CurrencyMismatch",
+          "category": "Models and types",
+          "description": "A dynamic operation received different currency definitions. Fields: operation, left, right.",
+          "signature": "export declare class CurrencyMismatch extends CurrencyMismatch_base {}",
+          "effectShapes": []
+        },
+        {
+          "name": "DivisionByZero",
+          "category": "Models and types",
+          "description": "An exact division or reciprocal used zero as the divisor. Field: operation.",
+          "signature": "export declare class DivisionByZero extends DivisionByZero_base {}",
+          "effectShapes": []
+        },
+        {
+          "name": "EmptyAllocation",
+          "category": "Models and types",
+          "description": "Allocation received no recipients.",
+          "signature": "export declare class EmptyAllocation extends EmptyAllocation_base {}",
+          "effectShapes": []
+        },
+        {
+          "name": "ExchangeRateCurrencyMismatch",
+          "category": "Models and types",
+          "description": "Dynamic rate composition has incompatible middle currencies. Fields: leftTo, rightFrom.",
+          "signature": "export declare class ExchangeRateCurrencyMismatch extends ExchangeRateCurrencyMismatch_base {}",
+          "effectShapes": []
+        },
+        {
+          "name": "formatError",
+          "category": "Accessors and encoding",
+          "description": "Turns any MoneyError into a short human-readable diagnostic while keeping structured fields authoritative.",
+          "signature": "export declare const formatError: (error: MoneyError) => string",
+          "effectShapes": []
+        },
+        {
+          "name": "FormattingError",
+          "category": "Models and types",
+          "description": "The host Intl implementation could not produce the requested exact display. Fields: locale, reason.",
+          "signature": "export declare class FormattingError extends FormattingError_base {}",
+          "effectShapes": []
+        },
+        {
+          "name": "InexactMinorUnit",
+          "category": "Models and types",
+          "description": "A major-unit input cannot be represented as an integer number of this currency's minor units. Fields: currency, input, numerator, denominator.",
+          "signature": "export declare class InexactMinorUnit extends InexactMinorUnit_base {}",
+          "effectShapes": []
+        },
+        {
+          "name": "InexactMoneyFraction",
+          "category": "Models and types",
+          "description": "Exact settlement was requested for a non-integer minor-unit fraction. Fields: currency, numerator, denominator.",
+          "signature": "export declare class InexactMoneyFraction extends InexactMoneyFraction_base {}",
+          "effectShapes": []
+        },
+        {
+          "name": "InputTooLarge",
+          "category": "Models and types",
+          "description": "An untrusted numeric component exceeded its configured pre-BigInt limit. Fields: component, limit, actual.",
+          "signature": "export declare class InputTooLarge extends InputTooLarge_base {}",
+          "effectShapes": []
+        },
+        {
+          "name": "InvalidCurrencyCode",
+          "category": "Models and types",
+          "description": "A code failed the deterministic ASCII grammar or ISO-shaped helper rule. Fields: code, reason.",
+          "signature": "export declare class InvalidCurrencyCode extends InvalidCurrencyCode_base {}",
+          "effectShapes": []
+        },
+        {
+          "name": "InvalidCurrencyDefinition",
+          "category": "Models and types",
+          "description": "A subdivision, precision, or cash increment violated a currency invariant. Fields: field, value, reason.",
+          "signature": "export declare class InvalidCurrencyDefinition extends InvalidCurrencyDefinition_base {}",
+          "effectShapes": []
+        },
+        {
+          "name": "InvalidDecimalString",
+          "category": "Models and types",
+          "description": "An input failed the strict canonical decimal grammar. Fields: input, reason.",
+          "signature": "export declare class InvalidDecimalString extends InvalidDecimalString_base {}",
+          "effectShapes": []
+        },
+        {
+          "name": "InvalidExchangeRate",
+          "category": "Models and types",
+          "description": "A directed rate was not strictly positive. Fields: from, to, numerator, denominator, reason.",
+          "signature": "export declare class InvalidExchangeRate extends InvalidExchangeRate_base {}",
+          "effectShapes": []
+        },
+        {
+          "name": "InvalidIntegerString",
+          "category": "Models and types",
+          "description": "An input failed the strict signed integer grammar. Fields: input, reason.",
+          "signature": "export declare class InvalidIntegerString extends InvalidIntegerString_base {}",
+          "effectShapes": []
+        },
+        {
+          "name": "InvalidProviderRate",
+          "category": "Models and types",
+          "description": "An FX provider returned evidence that could not become a valid exact rate. Fields: provider, from, to, reason.",
+          "signature": "export declare class InvalidProviderRate extends InvalidProviderRate_base {}",
+          "effectShapes": []
+        },
+        {
+          "name": "InvalidRational",
+          "category": "Models and types",
+          "description": "A rational could not be constructed, normally because its denominator was zero. Fields: numerator, denominator, reason.",
+          "signature": "export declare class InvalidRational extends InvalidRational_base {}",
+          "effectShapes": []
+        },
+        {
+          "name": "InvalidRoundingIncrement",
+          "category": "Models and types",
+          "description": "A rounding policy used a non-positive increment. Field: increment.",
+          "signature": "export declare class InvalidRoundingIncrement extends InvalidRoundingIncrement_base {}",
+          "effectShapes": []
+        },
+        {
+          "name": "MoneyError",
+          "category": "Models and types",
+          "description": "Union of every public typed error in the package.",
+          "signature": "export type MoneyError = InvalidCurrencyCode | InvalidCurrencyDefinition | CurrencyDefinitionConflict | UnknownCurrency | InvalidIntegerString | InvalidDecimalString | InputTooLarge | InexactMinorUnit | InvalidRational | DivisionByZero | CurrencyMismatch | InvalidRoundingIncrement | QuantizationRequired | InexactMoneyFraction | EmptyAllocation | NegativeAllocationWeight | ZeroAllocationWeightTotal | InvalidExchangeRate | ExchangeRateCurrencyMismatch | RateNotFound | UnsupportedCurrencyPair | StaleRate | ProviderFailure | InvalidProviderRate | FormattingError;",
+          "effectShapes": []
+        },
+        {
+          "name": "NegativeAllocationWeight",
+          "category": "Models and types",
+          "description": "An allocation weight was negative. Fields: index, weight.",
+          "signature": "export declare class NegativeAllocationWeight extends NegativeAllocationWeight_base {}",
+          "effectShapes": []
+        },
+        {
+          "name": "ProviderFailure",
+          "category": "Models and types",
+          "description": "An FX provider failed outside the exact monetary kernel. Fields: provider, reason.",
+          "signature": "export declare class ProviderFailure extends ProviderFailure_base {}",
+          "effectShapes": []
+        },
+        {
+          "name": "QuantizationRequired",
+          "category": "Models and types",
+          "description": "Structured signal that an exact fraction requires settlement. Fields: currency, numerator, denominator.",
+          "signature": "export declare class QuantizationRequired extends QuantizationRequired_base {}",
+          "effectShapes": []
+        },
+        {
+          "name": "RateNotFound",
+          "category": "Models and types",
+          "description": "No eligible quote matched the requested directed pair and kind. Fields: from, to, kind.",
+          "signature": "export declare class RateNotFound extends RateNotFound_base {}",
+          "effectShapes": []
+        },
+        {
+          "name": "StaleRate",
+          "category": "Models and types",
+          "description": "The selected evidence was older than the requested maximum age. Fields: from, to, observedAt, maximumAgeMillis.",
+          "signature": "export declare class StaleRate extends StaleRate_base {}",
+          "effectShapes": []
+        },
+        {
+          "name": "UnknownCurrency",
+          "category": "Models and types",
+          "description": "A dynamic decoder could not resolve the encoded code in its supplied registry. Field: code.",
+          "signature": "export declare class UnknownCurrency extends UnknownCurrency_base {}",
+          "effectShapes": []
+        },
+        {
+          "name": "UnsupportedCurrencyPair",
+          "category": "Models and types",
+          "description": "A provider does not support the requested directed pair. Fields: from, to.",
+          "signature": "export declare class UnsupportedCurrencyPair extends UnsupportedCurrencyPair_base {}",
+          "effectShapes": []
+        },
+        {
+          "name": "ZeroAllocationWeightTotal",
+          "category": "Models and types",
+          "description": "Every allocation weight was zero, so no share can be defined.",
+          "signature": "export declare class ZeroAllocationWeightTotal extends ZeroAllocationWeightTotal_base {}",
+          "effectShapes": []
+        }
+      ]
+    },
+    {
+      "id": "Testing",
+      "importPath": "effect-money/testing",
+      "description": "Reusable Effect FastCheck arbitraries and replayable monetary law suites for downstream libraries.",
+      "symbols": [
+        {
+          "name": "Arbitraries",
+          "category": "Models and types",
+          "description": "Namespace containing generators for exact rationals, money, and valid allocation weights.",
+          "signature": "export declare const Arbitraries: typeof import(\"./Arbitraries.ts\")",
+          "effectShapes": []
+        },
+        {
+          "name": "Arbitraries.allocationWeights",
+          "category": "Constructors and adapters",
+          "description": "Generates non-empty bigint weight lists with at least one positive weight.",
+          "signature": "export declare const allocationWeights: (constraints?: { readonly minLength?: number; readonly maxLength?: number; readonly maximumWeight?: bigint; }) => FastCheck.Arbitrary<readonly [bigint, ...Array<bigint>]>",
+          "effectShapes": []
+        },
+        {
+          "name": "Arbitraries.money",
+          "category": "Constructors and adapters",
+          "description": "Generates Money in one supplied precise currency within optional bigint bounds.",
+          "signature": "export declare const money: <C extends Currency.AnyCurrency>(currency: C, constraints?: { readonly min?: bigint; readonly max?: bigint; }) => FastCheck.Arbitrary<Money.Money<C>>",
+          "effectShapes": []
+        },
+        {
+          "name": "Arbitraries.nonZeroRational",
+          "category": "Constructors and adapters",
+          "description": "Generates normalized Rational values excluding zero.",
+          "signature": "export declare const nonZeroRational: (constraints?: RationalConstraints) => FastCheck.Arbitrary<Rational.Rational>",
+          "effectShapes": []
+        },
+        {
+          "name": "Arbitraries.rational",
+          "category": "Constructors and adapters",
+          "description": "Generates normalized exact Rational values within optional bounds.",
+          "signature": "export declare const rational: (constraints?: RationalConstraints) => FastCheck.Arbitrary<Rational.Rational>",
+          "effectShapes": []
+        },
+        {
+          "name": "Arbitraries.RationalConstraints",
+          "category": "Models and types",
+          "description": "Bounds for generated rational numerators and positive denominators.",
+          "signature": "export interface RationalConstraints {\n    readonly numeratorMin?: bigint;\n    readonly numeratorMax?: bigint;\n    readonly denominatorMax?: bigint;\n}",
+          "effectShapes": []
+        },
+        {
+          "name": "Laws",
+          "category": "Models and types",
+          "description": "Namespace containing deterministic, replayable property-law suites.",
+          "signature": "export declare const Laws: typeof import(\"./Laws.ts\")",
+          "effectShapes": []
+        },
+        {
+          "name": "Laws.checkAllocationLaws",
+          "category": "Operations",
+          "description": "Checks conservation, length, zero weights, determinism, sign symmetry, and share error bounds.",
+          "signature": "export declare const checkAllocationLaws: <C extends Currency.AnyCurrency>(currency: C, options?: LawOptions) => void",
+          "effectShapes": []
+        },
+        {
+          "name": "Laws.checkExchangeRateLaws",
+          "category": "Operations",
+          "description": "Checks identity, inversion, composition, direction, and exact conversion meaning.",
+          "signature": "export declare const checkExchangeRateLaws: <From extends Currency.AnyCurrency, To extends Currency.AnyCurrency>(from: From, to: To, options?: LawOptions) => void",
+          "effectShapes": []
+        },
+        {
+          "name": "Laws.checkMoneyFractionLaws",
+          "category": "Operations",
+          "description": "Checks lifting, exact settlement, quantization idempotence, and currency preservation.",
+          "signature": "export declare const checkMoneyFractionLaws: <C extends Currency.AnyCurrency>(currency: C, options?: LawOptions) => void",
+          "effectShapes": []
+        },
+        {
+          "name": "Laws.checkMoneyLaws",
+          "category": "Operations",
+          "description": "Checks the additive group, comparison consistency, currency preservation, and schema round trips.",
+          "signature": "export declare const checkMoneyLaws: <C extends Currency.AnyCurrency>(currency: C, options?: LawOptions) => void",
+          "effectShapes": []
+        },
+        {
+          "name": "Laws.checkRationalLaws",
+          "category": "Operations",
+          "description": "Checks field laws, normalization, distributivity, inverses, and total comparison.",
+          "signature": "export declare const checkRationalLaws: (options?: LawOptions) => void",
+          "effectShapes": []
+        },
+        {
+          "name": "Laws.checkRoundingLaws",
+          "category": "Operations",
+          "description": "Checks increment multiples, idempotence, bounds, directions, and half-even ties.",
+          "signature": "export declare const checkRoundingLaws: (options?: LawOptions) => void",
+          "effectShapes": []
+        },
+        {
+          "name": "Laws.checkSchemaLaws",
+          "category": "Operations",
+          "description": "Checks generic encode/decode round trips and deterministic canonical encoding.",
+          "signature": "export declare const checkSchemaLaws: <A, I>(input: { readonly arbitrary: FastCheck.Arbitrary<A>; readonly encode: (value: A) => I; readonly decode: (encoded: I) => A; readonly equals?: (left: A, right: A) => boolean; readonly options?: LawOptions; }) => void",
+          "effectShapes": []
+        },
+        {
+          "name": "Laws.LawOptions",
+          "category": "Models and types",
+          "description": "Optional FastCheck run count and deterministic seed shared by every law suite.",
+          "signature": "export interface LawOptions {\n    readonly numRuns?: number;\n    readonly seed?: number;\n}",
+          "effectShapes": []
+        }
+      ]
+    }
+  ]
+}
